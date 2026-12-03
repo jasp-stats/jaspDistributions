@@ -42,7 +42,8 @@ LDbernoulli(
   sampleSize = 0,
   simulateNow = FALSE,
   summary = TRUE,
-  variable = list(types = list(), value = "")
+  variable = list(types = list(), value = ""),
+  ...
 )
 }
 \arguments{
@@ -76,6 +77,9 @@ Defaults to \code{FALSE}.}
 
 \item{summary, }{Displays a descriptive table of the selected variable.
 Defaults to \code{TRUE}.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Bernoulli

@@ -41,6 +41,8 @@
 #' @param sampleSize, Specify the number of samples.
 #' @param summary, Displays a descriptive table of the selected variable.
 #'    Defaults to \code{TRUE}.
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 LDbetaBinomial <- function(
           data = NULL,
           version = "1",
@@ -84,9 +86,15 @@ LDbetaBinomial <- function(
           simulateNow = FALSE,
           size = 10,
           summary = TRUE,
-          variable = list(types = list(), value = "")) {
+          variable = list(types = list(), value = ""),
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to LDbetaBinomial must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("LDbetaBinomial has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 

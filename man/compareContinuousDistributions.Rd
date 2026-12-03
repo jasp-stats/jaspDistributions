@@ -264,6 +264,9 @@ Defaults to \code{TRUE}.}
 
 \item{parameterEstimates, }{Obtain a table of parameter estimates. *Note*: All parameters are estimated with maximum likelihood.
 Defaults to \code{TRUE}.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Specify a set of distributions, estimate their parameters, and compare their fit to data.
