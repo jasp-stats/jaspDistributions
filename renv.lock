@@ -53,7 +53,8 @@
         "scales",
         "sgt",
         "sn"
-      ]
+      ],
+      "Hash": "0ae3c4c22032fb181280f70f6a61dbc1"
     },
     "Formula": {
       "Package": "Formula",
@@ -191,8 +192,10 @@
       "Repository": "CRAN",
       "Requirements": [
         "R",
+        "methods",
         "utils"
-      ]
+      ],
+      "Hash": "50e60623a161686f401b53a3d8c0dc68"
     },
     "SparseM": {
       "Package": "SparseM",
@@ -283,16 +286,6 @@
         "stats"
       ],
       "Hash": "d39b147eb7fe9df64a1a55f72346360c"
-    },
-    "brio": {
-      "Package": "brio",
-      "Version": "1.1.5",
-      "Source": "Repository",
-      "Repository": "CRAN",
-      "Requirements": [
-        "R"
-      ],
-      "Hash": "c1ee497a6d999947c2c224ae46799b1a"
     },
     "broom": {
       "Package": "broom",
@@ -458,18 +451,6 @@
       ],
       "Hash": "2720e3fd3dad08f34b19b56b3d6f073d"
     },
-    "crayon": {
-      "Package": "crayon",
-      "Version": "1.5.3",
-      "Source": "Repository",
-      "Repository": "CRAN",
-      "Requirements": [
-        "grDevices",
-        "methods",
-        "utils"
-      ],
-      "Hash": "859d96e65ef198fd43e82b9628d593ef"
-    },
     "crosstalk": {
       "Package": "crosstalk",
       "Version": "1.2.2",
@@ -516,21 +497,6 @@
         "utils"
       ],
       "Hash": "99b79fcbd6c4d1ce087f5c5c758b384f"
-    },
-    "diffobj": {
-      "Package": "diffobj",
-      "Version": "0.3.6",
-      "Source": "Repository",
-      "Repository": "CRAN",
-      "Requirements": [
-        "R",
-        "crayon",
-        "methods",
-        "stats",
-        "tools",
-        "utils"
-      ],
-      "Hash": "e036ce354ab60e705ac5f40bac87e8cb"
     },
     "digest": {
       "Package": "digest",
@@ -772,22 +738,6 @@
       ],
       "Hash": "98520fe6b2745c466dca8e46aaa86242"
     },
-    "ggrepel": {
-      "Package": "ggrepel",
-      "Version": "0.9.6",
-      "Source": "Repository",
-      "Repository": "CRAN",
-      "Requirements": [
-        "R",
-        "Rcpp",
-        "ggplot2",
-        "grid",
-        "rlang",
-        "scales",
-        "withr"
-      ],
-      "Hash": "3d4156850acc1161f2f24bc61c9217c1"
-    },
     "glue": {
       "Package": "glue",
       "Version": "1.8.0",
@@ -964,7 +914,8 @@
         "svglite",
         "systemfonts",
         "withr"
-      ]
+      ],
+      "Hash": "789729f2378b625fc22033694c88171f"
     },
     "jaspGraphs": {
       "Package": "jaspGraphs",
@@ -977,6 +928,7 @@
       "RemoteRef": "master",
       "RemoteSha": "acb012951f6faffe7aed0cabd2b29647db4879fc",
       "Requirements": [
+        "R",
         "R6",
         "cli",
         "ggplot2",
@@ -988,7 +940,8 @@
         "plotly",
         "rlang",
         "scales"
-      ]
+      ],
+      "Hash": "7b592ce9245cf112baa93c4577c5d2e4"
     },
     "jquerylib": {
       "Package": "jquerylib",
@@ -1411,28 +1364,6 @@
       ],
       "Hash": "01f28d4278f15c76cddbea05899c5d6f"
     },
-    "pkgload": {
-      "Package": "pkgload",
-      "Version": "1.4.0",
-      "Source": "Repository",
-      "Repository": "CRAN",
-      "Requirements": [
-        "R",
-        "cli",
-        "desc",
-        "fs",
-        "glue",
-        "lifecycle",
-        "methods",
-        "pkgbuild",
-        "processx",
-        "rlang",
-        "rprojroot",
-        "utils",
-        "withr"
-      ],
-      "Hash": "2ec30ffbeec83da57655b850cf2d3e0e"
-    },
     "plotly": {
       "Package": "plotly",
       "Version": "4.11.0",
@@ -1489,13 +1420,6 @@
         "utils"
       ],
       "Hash": "675fbd4ff5a99a23ffcdd303e24329fc"
-    },
-    "praise": {
-      "Package": "praise",
-      "Version": "1.0.0",
-      "Source": "Repository",
-      "Repository": "CRAN",
-      "Hash": "a555924add98c99d2f411e37e7d25e9f"
     },
     "processx": {
       "Package": "processx",
@@ -1687,16 +1611,6 @@
       ],
       "Hash": "efe19db0fde0fff13cea7eec6f695021"
     },
-    "rprojroot": {
-      "Package": "rprojroot",
-      "Version": "2.1.0",
-      "Source": "Repository",
-      "Repository": "CRAN",
-      "Requirements": [
-        "R"
-      ],
-      "Hash": "74c506458effb43d21f74750e8cd42f6"
-    },
     "rvg": {
       "Package": "rvg",
       "Version": "0.4.0",
@@ -1861,35 +1775,6 @@
         "utils"
       ],
       "Hash": "4fae513a3bb1a155943d1e9d1ae467ec"
-    },
-    "testthat": {
-      "Package": "testthat",
-      "Version": "3.2.3",
-      "Source": "Repository",
-      "Repository": "CRAN",
-      "Requirements": [
-        "R",
-        "R6",
-        "brio",
-        "callr",
-        "cli",
-        "desc",
-        "digest",
-        "evaluate",
-        "jsonlite",
-        "lifecycle",
-        "magrittr",
-        "methods",
-        "pkgload",
-        "praise",
-        "processx",
-        "ps",
-        "rlang",
-        "utils",
-        "waldo",
-        "withr"
-      ],
-      "Hash": "42f889439ccb14c55fc3d75c9c755056"
     },
     "textshaping": {
       "Package": "textshaping",
@@ -2063,21 +1948,6 @@
         "R"
       ],
       "Hash": "c826c7c4241b6fc89ff55aaea3fa7491"
-    },
-    "waldo": {
-      "Package": "waldo",
-      "Version": "0.6.2",
-      "Source": "Repository",
-      "Repository": "CRAN",
-      "Requirements": [
-        "R",
-        "cli",
-        "diffobj",
-        "glue",
-        "methods",
-        "rlang"
-      ],
-      "Hash": "b7b91294ee9418a54527a9a9d8677597"
     },
     "withr": {
       "Package": "withr",
