@@ -36,9 +36,6 @@ Description
 		preloadData:	true
 	}
 
-	// LDgaussianunivariate is not in the menu (it is replaced by ContinuousDistribution), but it is kept because other
-	// modules use it: jaspLearnStats uses its form (NormalDistribution in qmldir) and LDgaussianunivariateInternal.
-
 	Analysis
 	{
 		title:	qsTr("Mixture of normal and normal")
