@@ -3821,9 +3821,10 @@ msgctxt "DistributionSpecification|"
 msgid "Sinh-arcsinh (SHASH)"
 msgstr ""
 
+#, fuzzy
 msgctxt "DataLibrary|"
 msgid "Distributions"
-msgstr ""
+msgstr "Verdelingen"
 
 msgctxt "DataLibrary|"
 msgid ""

@@ -3718,9 +3718,10 @@ msgctxt "DistributionSpecification|"
 msgid "Sinh-arcsinh (SHASH)"
 msgstr "Sinh-arcsinh（SHASH）"
 
+#, fuzzy
 msgctxt "DataLibrary|"
 msgid "Distributions"
-msgstr ""
+msgstr "分布"
 
 msgctxt "DataLibrary|"
 msgid ""
