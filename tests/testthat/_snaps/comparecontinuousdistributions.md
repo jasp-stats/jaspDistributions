@@ -15,7 +15,7 @@
       table
     Output
            estimate key     label           name   
-      [1,] 1.901867 "alpha" "\\(\\alpha\\)" "shape"
+      [1,] 1.901866 "alpha" "\\(\\alpha\\)" "shape"
       [2,] 1.068929 "theta" "\\(\\theta\\)" "scale"
 
 ---
@@ -28,7 +28,7 @@
       [1] 0.72
       
       [[1]]$statistic
-      [1] 0.0516236
+      [1] 0.05162352
       
       [[1]]$test
       [1] "Kolmogorov-Smirnov"
@@ -39,7 +39,7 @@
       [1] 0.59
       
       [[2]]$statistic
-      [1] 0.04502064
+      [1] 0.04502051
       
       [[2]]$test
       [1] "Cramér–von Mises"
@@ -50,7 +50,7 @@
       [1] 0.49
       
       [[3]]$statistic
-      [1] 0.3633734
+      [1] 0.3633727
       
       [[3]]$test
       [1] "Anderson-Darling"

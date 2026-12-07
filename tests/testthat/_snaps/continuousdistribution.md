@@ -33,8 +33,8 @@
       snapshotTable
     Output
            estimate label           lower     name    se        upper   
-      [1,] 1.901867 "\\(\\alpha\\)" 1.471459  "shape" 0.2489759 2.458171
-      [2,] 1.068929 "\\(\\theta\\)" 0.7971953 "scale" 0.1599675 1.433286
+      [1,] 1.901866 "\\(\\alpha\\)" 1.471459  "shape" 0.2489759 2.45817 
+      [2,] 1.068929 "\\(\\theta\\)" 0.7971956 "scale" 0.1599676 1.433287
 
 ---
 
@@ -42,8 +42,8 @@
       snapshotTable
     Output
            estimate label           lower     name    se        upper   
-      [1,] 1.901867 "\\(\\alpha\\)" 1.413886  "shape" 0.2489744 2.389848
-      [2,] 1.068929 "\\(\\theta\\)" 0.7554013 "scale" 0.159966  1.382457
+      [1,] 1.901866 "\\(\\alpha\\)" 1.413886  "shape" 0.2489743 2.389847
+      [2,] 1.068929 "\\(\\theta\\)" 0.7554016 "scale" 0.1599661 1.382457
 
 # Bootstrap uncertainty works
 
