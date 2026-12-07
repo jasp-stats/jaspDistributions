@@ -1,0 +1,36 @@
+# Normal distribution estimates with exact intervals match (sigma)
+
+    Code
+      do.call(rbind, table)
+    Output
+           estimate  label           lower      name            se        upper    
+      [1,] 0.1322028 "\\(\\mu\\)"    -0.4261948 "mean"          0.246843  0.6906003
+      [2,] 0.780586  "\\(\\sigma\\)" 0.5369145  "std.deviation" 0.1839859 1.425046 
+
+# Normal distribution estimates with exact intervals match (sigma2)
+
+    Code
+      do.call(rbind, table)
+    Output
+           estimate  label             lower      name       se        upper    
+      [1,] 0.1322028 "\\(\\mu\\)"      -0.4261948 "mean"     0.246843  0.6906003
+      [2,] 0.6093144 "\\(\\sigma^2\\)" 0.2882772  "variance" 0.2872336 2.030755 
+
+# Normal distribution estimates with exact intervals match (tau)
+
+    Code
+      do.call(rbind, table)
+    Output
+           estimate  label         lower      name        se        upper    
+      [1,] 0.1322028 "\\(\\mu\\)"  -0.4261948 "mean"      0.246843  0.6906003
+      [2,] 1.641189  "\\(\\tau\\)" 0.4924277  "precision" 0.7736638 3.468884 
+
+# Normal distribution variance SE matches
+
+    Code
+      do.call(rbind, table)
+    Output
+           estimate  label             lower       name       se         upper    
+      [1,] 0.1304151 "\\(\\mu\\)"      -0.05105636 "mean"     0.09145747 0.3118866
+      [2,] 0.8364469 "\\(\\sigma^2\\)" 0.6448136   "variance" 0.1188874  1.128776 
+
