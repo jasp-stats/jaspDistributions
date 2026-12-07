@@ -126,6 +126,7 @@ testthat::test_that("A distribution without parameters is noted", {
 
 testthat::test_that("Parameters are estimated and the fit is assessed", {
   testthat::local_edition(3)
+  withr::local_options(width = 200)
   options <- jaspTools::analysisOptions("ContinuousDistribution")
   options$distribution    <- "Normal"
   options$parametrization <- "sigma2"
@@ -154,16 +155,19 @@ testthat::test_that("Parameters are estimated and the fit is assessed", {
   parameterTable <- results[["results"]][["parameterTable"]]
   testthat::expect_equal(sapply(parameterTable[["data"]], `[[`, "estimate"), c(descriptives[["mean"]], descriptives[["sd"]]^2))
   testthat::expect_match(parameterTable[["footnotes"]][[1]][["text"]], "bias-corrected estimator", fixed = TRUE)
-  testthat::expect_snapshot(do.call(rbind, parameterTable[["data"]]))
+  snapshotTable <- do.call(rbind, parameterTable[["data"]])
+  testthat::expect_snapshot(snapshotTable)
 
   statistics <- results[["results"]][["fitAssessment"]][["collection"]][["fitAssessment_statistics"]][["collection"]]
 
   # AIC and BIC assume maximum likelihood estimates, which these are not
   modelFitTable <- statistics[["fitAssessment_statistics_modelFitTable"]]
   testthat::expect_identical(modelFitTable[["footnotes"]][[1]][["text"]], "AIC and BIC assume maximum likelihood estimates.")
-  testthat::expect_snapshot(do.call(rbind, modelFitTable[["data"]]))
+  snapshotTable <- do.call(rbind, modelFitTable[["data"]])
+  testthat::expect_snapshot(snapshotTable)
 
-  testthat::expect_snapshot(do.call(rbind, statistics[["fitAssessment_statistics_goodnessOfFitTest"]][["data"]]))
+  snapshotTable <- do.call(rbind, statistics[["fitAssessment_statistics_goodnessOfFitTest"]][["data"]])
+  testthat::expect_snapshot(snapshotTable)
 
   plots <- results[["results"]][["fitAssessment"]][["collection"]][["fitAssessment_plots"]][["collection"]]
 
@@ -208,6 +212,7 @@ testthat::test_that("Fixed parameters are not estimated", {
 
 testthat::test_that("Maximum likelihood with normal theory uncertainty works", {
   testthat::local_edition(3)
+  withr::local_options(width = 200)
   for (space in c("unconstrained", "constrained")) {
     options <- jaspTools::analysisOptions("ContinuousDistribution")
     options$distribution    <- "Gamma"
@@ -227,7 +232,8 @@ testthat::test_that("Maximum likelihood with normal theory uncertainty works", {
     # maximum likelihood is the norm, so it is not noted
     parameterTable <- results[["results"]][["parameterTable"]]
     testthat::expect_length(parameterTable[["footnotes"]], 0L)
-    testthat::expect_snapshot(do.call(rbind, parameterTable[["data"]]))
+    snapshotTable <- do.call(rbind, parameterTable[["data"]])
+    testthat::expect_snapshot(snapshotTable)
   }
 })
 
@@ -278,6 +284,7 @@ testthat::test_that("Shifted distributions are estimated with maximum spacing", 
 
 testthat::test_that("Bootstrap uncertainty works", {
   testthat::local_edition(3)
+  withr::local_options(width = 200)
   options <- jaspTools::analysisOptions("ContinuousDistribution")
   options$distribution    <- "Exponential"
   options$parametrization <- "lambda"
@@ -299,11 +306,13 @@ testthat::test_that("Bootstrap uncertainty works", {
 
   # depends on bootstrapping - small differences possible
   testthat::skip_on_os(c("windows", "linux"))
-  testthat::expect_snapshot(do.call(rbind, parameterTable[["data"]]))
+  snapshotTable <- do.call(rbind, parameterTable[["data"]])
+  testthat::expect_snapshot(snapshotTable)
 })
 
 testthat::test_that("The fit can be assessed on a different variable", {
   testthat::local_edition(3)
+  withr::local_options(width = 200)
   options <- jaspTools::analysisOptions("ContinuousDistribution")
   options$distribution          <- "Normal"
   options$parametrization       <- "sigma"
@@ -327,11 +336,13 @@ testthat::test_that("The fit can be assessed on a different variable", {
   testthat::expect_false(any(c("aic", "bic") %in% names(modelFit)))
 
   # the parameters were not estimated on the assessed variable, so the tests are for a simple null hypothesis
-  testthat::expect_snapshot(do.call(rbind, statistics[["fitAssessment_statistics_goodnessOfFitTest"]][["data"]]))
+  snapshotTable <- do.call(rbind, statistics[["fitAssessment_statistics_goodnessOfFitTest"]][["data"]])
+  testthat::expect_snapshot(snapshotTable)
 })
 
 testthat::test_that("The fit of a fully specified distribution can be assessed", {
   testthat::local_edition(3)
+  withr::local_options(width = 200)
   options <- jaspTools::analysisOptions("ContinuousDistribution")
   options$distribution    <- "Normal"
   options$parametrization <- "sigma"
@@ -350,11 +361,13 @@ testthat::test_that("The fit of a fully specified distribution can be assessed",
 
   statistics <- results[["results"]][["fitAssessment"]][["collection"]][["fitAssessment_statistics"]][["collection"]]
   testthat::expect_equal(statistics[["fitAssessment_statistics_modelFitTable"]][["data"]][[1]][["n_par"]], 0)
-  testthat::expect_snapshot(do.call(rbind, statistics[["fitAssessment_statistics_goodnessOfFitTest"]][["data"]]))
+  snapshotTable <- do.call(rbind, statistics[["fitAssessment_statistics_goodnessOfFitTest"]][["data"]])
+  testthat::expect_snapshot(snapshotTable)
 })
 
 testthat::test_that("Goodness-of-fit p-values can be bootstrapped", {
   testthat::local_edition(3)
+  withr::local_options(width = 200)
   options <- jaspTools::analysisOptions("ContinuousDistribution")
   options$distribution    <- "Exponential"
   options$parametrization <- "lambda"
@@ -372,7 +385,8 @@ testthat::test_that("Goodness-of-fit p-values can be bootstrapped", {
 
   # depends on bootstrapping - small differences possible
   testthat::skip_on_os(c("windows", "linux"))
-  testthat::expect_snapshot(do.call(rbind, table[["data"]]))
+  snapshotTable <- do.call(rbind, table[["data"]])
+  testthat::expect_snapshot(snapshotTable)
 })
 
 testthat::test_that("Missing values are removed", {

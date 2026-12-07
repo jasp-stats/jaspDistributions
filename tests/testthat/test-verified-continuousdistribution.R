@@ -5,6 +5,7 @@ testthat::context("Single distribution (ContinuousDistribution) -- Verification"
 for (parametrization in c("sigma", "sigma2", "tau")) {
   testthat::test_that(paste0("Normal distribution estimates with exact intervals match (", parametrization, ")"), {
     testthat::local_edition(3)
+    withr::local_options(width = 200)
     options <- jaspTools::analysisOptions("ContinuousDistribution")
     options$distribution    <- "Normal"
     options$parametrization <- parametrization
@@ -25,6 +26,7 @@ testthat::test_that("Normal distribution variance SE matches", {
   # See also jaspDistributions commit defe8ee (#287): the standard errors of sigma^2 and tau were too small
   # by a factor sqrt(n) in the former Gaussian analysis.
   testthat::local_edition(3)
+  withr::local_options(width = 200)
   options <- jaspTools::analysisOptions("ContinuousDistribution")
   options$distribution    <- "Normal"
   options$parametrization <- "sigma2"

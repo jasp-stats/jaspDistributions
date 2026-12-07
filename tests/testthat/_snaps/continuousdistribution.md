@@ -1,7 +1,7 @@
 # Parameters are estimated and the fit is assessed
 
     Code
-      do.call(rbind, parameterTable[["data"]])
+      snapshotTable
     Output
            estimate   label             lower      name       se        upper     
       [1,] -0.1887486 "\\(\\mu\\)"      -0.3987608 "mean"     0.1058414 0.02126363
@@ -10,7 +10,7 @@
 ---
 
     Code
-      do.call(rbind, modelFitTable[["data"]])
+      snapshotTable
     Output
            aic      bic      log_lik  n_obs n_par
       [1,] 298.1419 303.3523 -147.071 100   2    
@@ -18,7 +18,7 @@
 ---
 
     Code
-      do.call(rbind, statistics[["fitAssessment_statistics_goodnessOfFitTest"]][["data"]])
+      snapshotTable
     Output
            p_value     statistic  test              
       [1,] 0.05495118  0.08784131 "Lilliefors"      
@@ -30,7 +30,7 @@
 # Maximum likelihood with normal theory uncertainty works
 
     Code
-      do.call(rbind, parameterTable[["data"]])
+      snapshotTable
     Output
            estimate label           lower     name    se        upper   
       [1,] 1.901867 "\\(\\alpha\\)" 1.471459  "shape" 0.2489759 2.458171
@@ -39,7 +39,7 @@
 ---
 
     Code
-      do.call(rbind, parameterTable[["data"]])
+      snapshotTable
     Output
            estimate label           lower     name    se        upper   
       [1,] 1.901867 "\\(\\alpha\\)" 1.413886  "shape" 0.2489744 2.389848
@@ -48,7 +48,7 @@
 # Bootstrap uncertainty works
 
     Code
-      do.call(rbind, parameterTable[["data"]])
+      snapshotTable
     Output
            estimate  label            lower     name   se        upper   
       [1,] 0.9837106 "\\(\\lambda\\)" 0.8131418 "rate" 0.1064005 1.211043
@@ -56,7 +56,7 @@
 # The fit can be assessed on a different variable
 
     Code
-      do.call(rbind, statistics[["fitAssessment_statistics_goodnessOfFitTest"]][["data"]])
+      snapshotTable
     Output
            p_value      statistic test                
       [1,] 1.098726e-39 0.6723088 "Kolmogorov-Smirnov"
@@ -66,7 +66,7 @@
 # The fit of a fully specified distribution can be assessed
 
     Code
-      do.call(rbind, statistics[["fitAssessment_statistics_goodnessOfFitTest"]][["data"]])
+      snapshotTable
     Output
            p_value     statistic test                
       [1,] 0.009159539 0.1641052 "Kolmogorov-Smirnov"
@@ -76,7 +76,7 @@
 # Goodness-of-fit p-values can be bootstrapped
 
     Code
-      do.call(rbind, table[["data"]])
+      snapshotTable
     Output
            p_value statistic  test                
       [1,] 0.93    0.05071411 "Kolmogorov-Smirnov"
