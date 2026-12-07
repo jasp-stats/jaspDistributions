@@ -1,6 +1,6 @@
 {
   "R": {
-    "Version": "4.5.1",
+    "Version": "4.5.2",
     "Repositories": [
       {
         "Name": "RSPM",
@@ -33,10 +33,10 @@
       "Source": "GitHub",
       "RemoteType": "github",
       "RemoteHost": "api.github.com",
-      "RemoteUsername": "kucharssim",
+      "RemoteUsername": "Kucharssim",
       "RemoteRepo": "DistributionS7",
       "RemoteRef": "main",
-      "RemoteSha": "8938bc1cb99efcaace8ad8b5cefc6db70e023398",
+      "RemoteSha": "73e244de58b54c1544659f9c3ce456bca9e82664",
       "Requirements": [
         "R",
         "Rdpack",
@@ -54,7 +54,7 @@
         "sgt",
         "sn"
       ],
-      "Hash": "0ae3c4c22032fb181280f70f6a61dbc1"
+      "Hash": "4bc3d230c395568925fb3109ae168cee"
     },
     "Formula": {
       "Package": "Formula",
@@ -719,7 +719,7 @@
     },
     "ggplot2": {
       "Package": "ggplot2",
-      "Version": "4.0.3",
+      "Version": "4.0.5",
       "Source": "Repository",
       "Repository": "CRAN",
       "Requirements": [
@@ -737,7 +737,7 @@
         "vctrs",
         "withr"
       ],
-      "Hash": "98520fe6b2745c466dca8e46aaa86242"
+      "Hash": "19ad1e357782162a5d1e624a99b19161"
     },
     "glue": {
       "Package": "glue",
