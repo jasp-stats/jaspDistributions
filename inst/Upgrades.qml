@@ -190,8 +190,8 @@ Upgrades
 		id:					step
 
 		newFunctionName:	"ContinuousDistribution"
-		fromVersion:		"0.97.2"
-		toVersion:			"0.97.3"
+		fromVersion:		"0.97.3"
+		toVersion:			"0.97.4"
 		msg:				qsTr("This analysis was made with an older version of JASP and was converted to the Single Distribution analysis. Options without an equivalent were dropped, so the output may differ.")
 
 		// the value of an old option, or a default if the option is missing

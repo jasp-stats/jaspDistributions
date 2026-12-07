@@ -249,7 +249,7 @@ Column
 			"nu": [
 				{ value: "nu",		label: qsTr("ν (drift)"),		min: 0,	defaultValue: 1 },
 				{ value: "alpha",	label: qsTr("α (threshold)"),	min: 0,	defaultValue: 1 },
-				{ value: "sigma",	label: qsTr("σ (noise)"),		min: 0,	defaultValue: 1 }
+				{ value: "sigma",	label: qsTr("σ (noise)"),		min: 0,	defaultValue: 1,	fixed: true }
 			]
 		},
 		"Weibull"					: {
@@ -394,7 +394,7 @@ Column
 			"nu": [
 				{ value: "nu",		label: qsTr("ν (drift)"),		min: 0,			defaultValue: 1 },
 				{ value: "alpha",	label: qsTr("α (threshold)"),	min: 0,			defaultValue: 1 },
-				{ value: "sigma",	label: qsTr("σ (noise)"),		min: 0,			defaultValue: 1 },
+				{ value: "sigma",	label: qsTr("σ (noise)"),		min: 0,			defaultValue: 1,	fixed: true },
 				{ value: "shift",	label: qsTr("shift"),			min: -Infinity,	defaultValue: 0 }
 			]
 		},
@@ -517,8 +517,10 @@ Column
 			{
 				spacing:		10 * jaspTheme.uiScale
 				Label			{ width: 100 * jaspTheme.uiScale;	text: rowLabel }
-				DoubleField		{ name: rowValue;					min: parametrization.parametersSettings[rowIndex].min;    defaultValue: parametrization.parametersSettings[rowIndex].defaultValue }
-				CheckBox		{ name: "fixed";					label: qsTr("Fixed") }
+				// "?." because rowIndex can briefly be out of range while the rows change with the parametrization
+				DoubleField		{ name: rowValue;					min: parametrization.parametersSettings[rowIndex]?.min ?? 0;    defaultValue: parametrization.parametersSettings[rowIndex]?.defaultValue ?? 0 }
+				// e.g., one of the drift rate, threshold, and noise of the Wald distribution must be fixed
+				CheckBox		{ name: "fixed";					label: qsTr("Fixed");	checked: parametrization.parametersSettings[rowIndex]?.fixed ?? false }
 			}
 
 		}
