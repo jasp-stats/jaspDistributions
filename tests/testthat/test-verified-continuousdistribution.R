@@ -38,3 +38,36 @@ testthat::test_that("Normal distribution variance SE matches", {
   table <- results[["results"]][["parameterTable"]][["data"]]
   testthat::expect_snapshot(do.call(rbind, table))
 })
+
+
+testthat::test_that("Wald distribution Mle matches", {
+  # Examples taken from Folks & Chhikara (1975). The Inverse Gaussian Distribution and its Statistical Application -- A review. 
+  testthat::local_edition(3)
+  withr::local_options(width = 200)
+  data <- list(
+    shelflife = c(24, 24, 26, 26, 32, 32, 33, 33, 33, 35, 41, 42, 43, 47, 48, 48, 48, 50, 52, 54, 55, 57, 57, 57, 57, 61),
+    toughness = c(54.4, 62.6, 63.2, 67.0, 70.2, 70.5, 70.6, 71.4, 71.8, 74.1, 74.1, 74.3, 78.8, 81.8, 83.0, 84.4, 85.3, 86.9, 87.3)
+  )
+  
+  options <- jaspTools::analysisOptions("ContinuousDistribution")
+  options$distribution    <- "Wald"
+  options$parametrization <- "mu"
+  options$parameters      <- list(list(value = "mu", mu = 1, fixed = FALSE), list(value = "lambda", lambda = 1, fixed = FALSE))
+  options$estimationVariable   <- "x"
+  options$parameterUncertainty <- TRUE
+  options$ppPlot <- TRUE
+  options$goodnessOfFitTest <- TRUE
+  options$pdfPlot <- FALSE
+  for (name in names(data)) {
+    set.seed(1)
+    results <- jaspTools::runAnalysis("ContinuousDistribution", data.frame(x = data[[name]]), options)
+    
+    table <- results[["results"]][["parameterTable"]][["data"]]
+    testthat::expect_snapshot(do.call(rbind, table))
+  
+    plots    <- results[["results"]][["fitAssessment"]][["collection"]][["fitAssessment_plots"]][["collection"]]
+    plotName <- plots[["fitAssessment_plots_ppPlot"]][["data"]]
+    plot     <- results[["state"]][["figures"]][[plotName]][["obj"]]
+    jaspTools::expect_equal_plots(test = plot, name = sprintf("verified-wald-%s", name))
+  }
+})

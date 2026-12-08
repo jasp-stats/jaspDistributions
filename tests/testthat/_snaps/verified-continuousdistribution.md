@@ -34,3 +34,21 @@
       [1,] 0.1304151 "\\(\\mu\\)"      -0.05105636 "mean"     0.09145747 0.3118866
       [2,] 0.8364469 "\\(\\sigma^2\\)" 0.6448136   "variance" 0.1188874  1.128776 
 
+# Wald distribution Mle matches
+
+    Code
+      do.call(rbind, table)
+    Output
+           estimate label            lower    name    se       upper   
+      [1,] 42.88462 "\\(\\mu\\)"     38.24934 "mean"  2.502819 48.08162
+      [2,] 484.2519 "\\(\\lambda\\)" 281.1839 "shape" 134.3073 833.9732
+
+---
+
+    Code
+      do.call(rbind, table)
+    Output
+           estimate label            lower    name    se       upper   
+      [1,] 74.3     "\\(\\mu\\)"     70.30738 "mean"  2.093867 78.51936
+      [2,] 4923.952 "\\(\\lambda\\)" 2607.04  "shape" 1597.541 9299.938
+

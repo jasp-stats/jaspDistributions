@@ -119,10 +119,4 @@ Description
 		func:	"LDhypergeometric"
 	}
 
-	// GroupTitle
-	// {
-	// 	title: 	qsTr("Compare Distributions")
-	// 	icon: 	"discoverdistributions-compareDistributions.svg"
-	// }
-
 }
