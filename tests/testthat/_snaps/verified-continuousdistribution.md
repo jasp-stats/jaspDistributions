@@ -52,3 +52,22 @@
       [1,] 74.3     "\\(\\mu\\)"     70.30738 "mean"  2.093867 78.51936
       [2,] 4923.952 "\\(\\lambda\\)" 2607.04  "shape" 1597.541 9299.938
 
+# Sinh-arcsinh distribution MLE matches
+
+    Code
+      parameterTable
+    Output
+           estimate  label             lower      name         se         upper    
+      [1,] 22.16501  "\\(\\mu\\)"      21.54308   "location"   0.3173202  22.78695 
+      [2,] 1.742016  "\\(\\sigma\\)"   1.219388   "scale"      0.3170296  2.488641 
+      [3,] 0.2116832 "\\(\\epsilon\\)" 0.04518989 "asymmetry"  0.08494713 0.3781765
+      [4,] 0.7616662 "\\(\\delta\\)"   0.6192263  "tailweight" 0.08045734 0.9368713
+
+---
+
+    Code
+      modelFitTable
+    Output
+           aic      bic      log_lik   n_obs n_par
+      [1,] 984.6501 997.8832 -488.3251 202   4    
+
