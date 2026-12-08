@@ -29,14 +29,127 @@ ContinuousDistributionInternal <- function(jaspResults, dataset = NULL, options)
 
   distribution <- .ccdMakeDistribution(options)
   .cdSimulatedData(jaspResults, options, distribution)
+
+  # invalid data, or a failed fit, are shown as an error; the descriptives (and the simulated data) remain
+  dataErrors <- .cdDataErrors(dataset, options, distribution, variables)
+  if (!is.null(dataErrors[["estimation"]])) {
+    .cdFitError(jaspResults, options, dataErrors[["estimation"]])
+    return()
+  }
+
   distribution <- .cdFitDistribution(jaspResults, options, distribution, variables[["estimationVariable"]])
+  if (is.character(distribution)) {
+    .cdFitError(jaspResults, options, distribution)
+    return()
+  }
 
   .cdParameterTable(jaspResults, options, distribution, variables[["estimationVariable"]])
   .cdDistributionTable(jaspResults, options, distribution)
   .cdDistributionPlots(jaspResults, options, distribution)
-  .cdFitAssessment(jaspResults, options, distribution, variables)
+  .cdFitAssessment(jaspResults, options, distribution, variables, dataErrors[["assessment"]])
 
   return()
+}
+
+# the error messages of the estimation and the assessment variable (NULL if there is none)
+.cdDataErrors <- function(dataset, options, distribution, variables) {
+  check <- function(name, values, estimated) {
+    if (is.null(values)) return(NULL)
+
+    # constant data are only a problem if parameters are estimated from them
+    errors <- .hasErrors(dataset, type = c("observations", "infinity", if (estimated) "variance"), all.target = name,
+                         observations.amount = "< 2", exitAnalysisIfErrors = FALSE)
+    if (!isFALSE(errors)) return(errors[["message"]])
+
+    .cdSupportError(distribution, values, name, options[["distribution"]])
+  }
+
+  estimated <- DistributionS7::nfree(distribution) > 0L
+  list(
+    estimation = check(options[["estimationVariable"]], variables[["estimationVariable"]], estimated),
+    assessment = if (!variables[["sameVariables"]]) check(options[["fitAssessmentVariable"]], variables[["fitAssessmentVariable"]], FALSE)
+  )
+}
+
+# an error message if some values lie outside the support of the distribution (NULL otherwise)
+.cdSupportError <- function(distribution, values, name, key) {
+  # a support that depends on the parameters (e.g., of the uniform or of the shifted distributions) may change with
+  # the estimates, so only a numeric support is checked
+  if (!distribution@support@numeric)
+    return(NULL)
+
+  support <- DistributionS7::support(distribution)
+  if (all(DistributionS7::inside(support, values)))
+    return(NULL)
+
+  gettextf("Some values of the variable %1$s lie outside the support of the %2$s distribution, [%3$s, %4$s].",
+           name, .cdDistributionName(key), format(support@min, digits = 4), format(support@max, digits = 4))
+}
+
+# shows an error that prevents a fit on the parameter table, or on its own if the table is not shown
+.cdFitError <- function(jaspResults, options, message) {
+  if (options[["parameterTable"]]) {
+    .cdParameterTable(jaspResults, options, NULL, NULL, error = message)
+    return()
+  }
+
+  jaspResults[["fitError"]] <- createJaspHtml(
+    text         = message,
+    elementType  = "errorMsg",
+    position     = 1,
+    dependencies = c(.cdFitDependencies, "fitAssessmentVariable", "parameterTable")
+  )
+}
+
+# the translated name of a distribution, by the name of its constructor in DistributionS7
+.cdDistributionName <- function(key) {
+  names <- c(
+    Normal                     = gettext("Normal"),
+    StandardNormal             = gettext("Standard normal"),
+    StandardT                  = gettext("Standard t"),
+    StudentT                   = gettext("Student t"),
+    NoncentralT                = gettext("Noncentral t"),
+    NoncentralStudentT         = gettext("Noncentral Student t"),
+    Cauchy                     = gettext("Cauchy"),
+    Gumbel                     = gettext("Gumbel"),
+    Laplace                    = gettext("Laplace"),
+    Logistic                   = gettext("Logistic"),
+    SkewedGeneralizedT         = gettext("Skewed generalized t"),
+    SymmetricGeneralizedNormal = gettext("Symmetric generalized normal"),
+    SkewNormal                 = gettext("Skew normal"),
+    SkewCauchy                 = gettext("Skew Cauchy"),
+    SkewT                      = gettext("Skew t"),
+    Shash                      = gettext("Sinh-arcsinh (SHASH)"),
+    Beta                       = gettext("Beta"),
+    BetaPrime                  = gettext("Beta prime"),
+    CentralF                   = gettext("F"),
+    NoncentralF                = gettext("Noncentral F"),
+    ChiSquared                 = gettext("Chi-squared"),
+    NoncentralChiSquared       = gettext("Noncentral chi-squared"),
+    Exponential                = gettext("Exponential"),
+    Gamma                      = gettext("Gamma"),
+    InverseGamma               = gettext("Inverse gamma"),
+    Gompertz                   = gettext("Gompertz"),
+    LogLogistic                = gettext("Log-logistic"),
+    LogNormal                  = gettext("Log-normal"),
+    Wald                       = gettext("Wald"),
+    Weibull                    = gettext("Weibull"),
+    Amoroso                    = gettext("Amoroso"),
+    StretchedBeta              = gettext("Stretched beta"),
+    Frechet                    = gettext("Fréchet"),
+    Pareto                     = gettext("Pareto"),
+    Triangular                 = gettext("Triangular"),
+    Uniform                    = gettext("Uniform"),
+    ShiftedExponential         = gettext("Shifted Exponential"),
+    ShiftedLogNormal           = gettext("Shifted Log-normal"),
+    ShiftedGamma               = gettext("Shifted Gamma"),
+    ShiftedInverseGamma        = gettext("Shifted Inverse gamma"),
+    ShiftedLogLogistic         = gettext("Shifted Log-logistic"),
+    ShiftedWald                = gettext("Shifted Wald"),
+    ShiftedWeibull             = gettext("Shifted Weibull")
+  )
+
+  if (key %in% names(names)) names[[key]] else key
 }
 
 .cdGetVariables <- function(options, dataset) {
@@ -105,19 +218,18 @@ ContinuousDistributionInternal <- function(jaspResults, dataset = NULL, options)
   estimator <- .cdEstimator(options, distribution, variable)
   result    <- .cdTryFit(distribution, estimator, variable)
 
-  # try manual starting values (only the numerical estimators use starting values)
+  # try manual starting values (only the numerical estimators use starting values);
+  # these are not kept in the (cached) estimator, which is reused for the bootstrap samples
   if (isTryError(result) && S7::prop_exists(estimator, "start")) {
-    estimator@start <- DistributionS7::parameter_values(distribution, which = "free")
-    result <- .cdTryFit(distribution, estimator, variable)
+    retryEstimator       <- estimator
+    retryEstimator@start <- DistributionS7::parameter_values(distribution, which = "free")
+    result <- .cdTryFit(distribution, retryEstimator, variable)
   }
 
   if (isTryError(result))
-    jaspBase::.quitAnalysis(
-      message = gettextf("Could not fit distribution %1$s, with the following error: <br> %2$s. <br> You can try to change the initial parameter values, or the estimation method.",
-                         S7::prop(distribution, "name"), .extractErrorMessage(result))
-      )
+    return(gettextf("Could not fit distribution %1$s, with the following error: <br> %2$s. <br> You can try to change the initial parameter values, or the estimation method.",
+                    .cdDistributionName(options[["distribution"]]), .extractErrorMessage(result)))
 
-  # e.g., the estimate of the shift of a shifted distribution drifted to the limit of its search interval
   jaspResults[["fitWarnings"]] <- createJaspState(object = result[["warnings"]], dependencies = .cdFitDependencies)
 
   distribution <- result[["distribution"]]
@@ -139,7 +251,7 @@ ContinuousDistributionInternal <- function(jaspResults, dataset = NULL, options)
       warnings <<- c(warnings, gsub("\n", " ", conditionMessage(w)))
       invokeRestart("muffleWarning")
     }
-  ))
+  ), silent = TRUE)
 
   if (isTryError(result)) return(result)
 
@@ -199,12 +311,12 @@ ContinuousDistributionInternal <- function(jaspResults, dataset = NULL, options)
   )
 }
 
-.cdParameterTable <- function(container, options, distribution, variable) {
+.cdParameterTable <- function(container, options, distribution, variable, error = NULL) {
   if (!options[["parameterTable"]]) return()
   if (!is.null(container[["parameterTable"]])) return()
 
   table <- createJaspTable(
-    title = if (is.null(distribution)) gettext("Parameters - no distribution selected") else gettextf("Parameters - %s", S7::prop(distribution, "name")),
+    title = if (options[["distribution"]] == "") gettext("Parameters - no distribution selected") else gettextf("Parameters - %s", .cdDistributionName(options[["distribution"]])),
     position = 1,
     dependencies = c(.cdFitDependencies, "parameterTable", "parameterUncertainty", "parameterUncertaintyCiLevel", .cdInferenceDependencies)
   )
@@ -214,6 +326,11 @@ ContinuousDistributionInternal <- function(jaspResults, dataset = NULL, options)
   table$addColumnInfo(name = "label",     title = gettext("Label"),     type = "string")
   table$addColumnInfo(name = "estimate",  title = gettext("Value"),  type = "number")
   container[["parameterTable"]] <- table
+
+  if (!is.null(error)) {
+    table$setError(error)
+    return()
+  }
 
   if (is.null(distribution)) return()
 
@@ -243,6 +360,7 @@ ContinuousDistributionInternal <- function(jaspResults, dataset = NULL, options)
     for (warning in container[["fitWarnings"]]$object)
       table$addFootnote(message = warning, symbol = gettext("<em>Warning.</em>"))
 
+    results <- NULL
     if (options[["parameterUncertainty"]]) {
       table$addColumnInfo(name = "se", title = gettext("SE"), type = "number")
       overtitle <- gettextf("%s%% CI", 100*options[["parameterUncertaintyCiLevel"]])
@@ -265,13 +383,17 @@ ContinuousDistributionInternal <- function(jaspResults, dataset = NULL, options)
           else warnings <<- c(warnings, conditionMessage(w))
           invokeRestart("muffleWarning")
         }
-      ))
+      ), silent = TRUE)
 
+      # the estimates are still shown (below), without their uncertainty
       if (isTryError(results)) {
-        table$setError(gettextf("Could not obtain parameter uncertainty: %s", .extractErrorMessage(results)))
-        return()
+        table$addFootnote(message = gettextf("Could not obtain parameter uncertainty: %s", .extractErrorMessage(results)),
+                          symbol  = gettext("<em>Warning.</em>"))
+        results <- NULL
       }
+    }
 
+    if (!is.null(results)) {
       bootstrap <- attr(results, "bootstrap")
       if (!is.null(bootstrap))
         table$addFootnote(message = gettextf(
@@ -350,7 +472,7 @@ ContinuousDistributionInternal <- function(jaspResults, dataset = NULL, options)
       ccdf     <- 1 - cdf
     }
     list(quantile = quantile, cdf = cdf, pdf = DistributionS7::pdf(distribution, quantile), ccdf = ccdf)
-  })
+  }, silent = TRUE)
 
   if (isTryError(results)) {
     table$setError(gettextf("Could not compute the distribution table: %s", .extractErrorMessage(results)))
@@ -453,7 +575,7 @@ ContinuousDistributionInternal <- function(jaspResults, dataset = NULL, options)
     # the cdf plot lists the slopes at the highlighted densities in a legend, in the corner the curve leaves empty
     legend <- if (name == "cdfPlot" && !is.null(highlights[["density"]])) c(1, 0)
 
-    result <- try(do.call(fillers[[name]], args) + .cdPlotTheme(legend = legend))
+    result <- try(do.call(fillers[[name]], args) + .cdPlotTheme(legend = legend), silent = TRUE)
     if (isTryError(result))
       plot$setError(gettextf("Could not draw the plot: %s", .extractErrorMessage(result)))
     else
@@ -471,7 +593,14 @@ ContinuousDistributionInternal <- function(jaspResults, dataset = NULL, options)
     cdf      = DistributionS7::qf(distribution, c(options[["distributionPlotCdfMin"]], options[["distributionPlotCdfMax"]]))
   )
 
-  if (!is.null(xlim) && (any(!is.finite(xlim)) || xlim[1L] >= xlim[2L]))
+  if (is.null(xlim))
+    return(list(xlim = NULL))
+
+  # e.g., the cumulative probabilities 0 or 1 of a distribution with an unbounded support
+  if (any(!is.finite(xlim)))
+    return(gettext("The plot range must be finite. Choose cumulative probabilities that correspond to finite values of the distribution, or specify the range by its values."))
+
+  if (xlim[1L] >= xlim[2L])
     return(gettext("The start of the plot range must be smaller than its end."))
 
   return(list(xlim = xlim))
@@ -532,7 +661,7 @@ ContinuousDistributionInternal <- function(jaspResults, dataset = NULL, options)
 }
 
 
-.cdFitAssessment <- function(container, options, distribution, variables) {
+.cdFitAssessment <- function(container, options, distribution, variables, error = NULL) {
   # without a variable there is nothing to assess (the options of the disabled section may still be checked)
   if (is.null(variables[["fitAssessmentVariable"]])) return()
 
@@ -550,6 +679,12 @@ ContinuousDistributionInternal <- function(jaspResults, dataset = NULL, options)
       dependencies = c(.cdFitDependencies, "fitAssessmentVariable")
     )
     container[["fitAssessment"]] <- fitContainer
+  }
+
+  # an error on an empty container is not shown, so it gets its own element
+  if (!is.null(error)) {
+    fitContainer[["error"]] <- createJaspHtml(text = error, elementType = "errorMsg", position = 0)
+    return()
   }
 
   name <- if (variables[["sameVariables"]]) options[["estimationVariable"]] else options[["fitAssessmentVariable"]]
@@ -594,7 +729,7 @@ ContinuousDistributionInternal <- function(jaspResults, dataset = NULL, options)
   }
   container[["modelFitTable"]] <- table
 
-  results <- try(DistributionS7::information_criteria(distribution, variables[["fitAssessmentVariable"]]))
+  results <- try(DistributionS7::information_criteria(distribution, variables[["fitAssessmentVariable"]]), silent = TRUE)
   if (isTryError(results)) {
     table$setError(gettextf("Could not compute the model fit: %s", .extractErrorMessage(results)))
     return()
@@ -636,11 +771,18 @@ ContinuousDistributionInternal <- function(jaspResults, dataset = NULL, options)
     # re-estimate on the bootstrap samples in the same way as on the data (without a fit, nothing is re-estimated)
     bootstrap = DistributionS7::Bootstrap(estimator = if (is.null(estimator)) DistributionS7::Mle() else estimator,
                                           samples = samples, callback = progressbarTick)
-  ))
+  ), silent = TRUE)
 
   if (isTryError(results)) {
     table$setError(gettextf("Could not obtain the goodness-of-fit tests: %s", .extractErrorMessage(results)))
     return()
+  }
+  normality <- "lillie_test" %in% results[["test"]]
+  if (!normality)
+    table$addCitation("Faraway, J., Marsaglia, G., Marsaglia, J., & Baddeley, A. (2021). goftest: Classical Goodness-of-Fit Tests for Univariate Distributions. R package. https://doi.org/10.32614/CRAN.package.goftest")
+  if (estimated && !bootstrap && !normality) {
+    table$addFootnote(message = gettext("Using the method of Braun (1980) to test a composite null hypothesis. This method is known to be unstable for small sample sizes."))
+    table$addCitation("Braun, H. (1980). A simple method for testing goodness of fit in the presence of nuisance parameters. Journal of the Royal Statistical Society: Series B (Methodological), 42(1), 53-63.")
   }
   results[["test"]] <- .ccdGofTestLabels(results[["test"]])
 
@@ -696,7 +838,7 @@ ContinuousDistributionInternal <- function(jaspResults, dataset = NULL, options)
       dependencies = plotInfo[["dependencies"]])
     plotContainer[[plotName]] <- plot
 
-    result <- try(plotInfo[["draw"]]() + .cdPlotTheme())
+    result <- try(plotInfo[["draw"]]() + .cdPlotTheme(), silent = TRUE)
     if (isTryError(result))
       plot$setError(gettextf("Could not draw the plot: %s", .extractErrorMessage(result)))
     else
@@ -714,7 +856,8 @@ ContinuousDistributionInternal <- function(jaspResults, dataset = NULL, options)
   if (!is.null(jaspResults[["simulatedData"]]))
     return()
 
-  .setSeedJASP(options)
+  if (options[["setSeed"]])
+    set.seed(options[["seed"]] + options[["simulatedDataRedraw"]])
   sample <- DistributionS7::rng(distribution, options[["simulatedDataSampleSize"]])
 
   column <- createJaspColumn(

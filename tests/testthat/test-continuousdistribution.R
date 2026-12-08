@@ -450,32 +450,173 @@ testthat::test_that("Invalid table and plot settings give errors", {
 })
 
 testthat::test_that("Invalid parameter values stop the analysis", {
-  # the form allows any skew above -1, the distribution only up to 1
+  # the form does not check that the minimum of the uniform is below its maximum
   options <- jaspTools::analysisOptions("ContinuousDistribution")
-  options$distribution <- "SkewedGeneralizedT"
+  options$distribution <- "Uniform"
   options$parameters   <- list(
-    list(value = "mu",     mu     = 0, fixed = FALSE),
-    list(value = "sigma",  sigma  = 1, fixed = FALSE),
-    list(value = "lambda", lambda = 2, fixed = FALSE),
-    list(value = "p",      p      = 2, fixed = FALSE),
-    list(value = "q",      q      = 2, fixed = FALSE)
+    list(value = "min", min = 2, fixed = FALSE),
+    list(value = "max", max = 1, fixed = FALSE)
   )
   results <- jaspTools::runAnalysis("ContinuousDistribution", "test.csv", options)
 
   testthat::expect_identical(results[["status"]], "validationError")
-  testthat::expect_match(results[["results"]][["errorMessage"]], "Could not create distribution SkewedGeneralizedT", fixed = TRUE)
+  testthat::expect_match(results[["results"]][["errorMessage"]], "Could not create distribution Uniform", fixed = TRUE)
 })
 
-testthat::test_that("Data outside the support stop the analysis", {
+testthat::test_that("Nonparametric bootstrap with basic intervals works", {
   options <- jaspTools::analysisOptions("ContinuousDistribution")
+  options$distribution    <- "Exponential"
+  options$parametrization <- "lambda"
+  options$parameters      <- list(list(value = "lambda", lambda = 1, fixed = FALSE))
+  options$estimationVariable                   <- "Exp100(rate=1)"
+  options$parameterUncertainty                 <- TRUE
+  options$parameterUncertaintyMethod           <- "bootstrap"
+  options$parameterUncertaintyBootstrapSamples <- 100
+  options$parameterUncertaintyBootstrapType    <- "nonparametric"
+  options$parameterUncertaintyBootstrapCiMethod <- "basic"
+  options$setSeed                              <- TRUE
+  set.seed(1)
+  results <- jaspTools::runAnalysis("ContinuousDistribution", "Distributions.csv", options)
+
+  parameterTable <- results[["results"]][["parameterTable"]]
+  testthat::expect_identical(parameterTable[["status"]], "complete")
+  row <- parameterTable[["data"]][[1]]
+  testthat::expect_true(row[["lower"]] < row[["estimate"]] && row[["estimate"]] < row[["upper"]])
+
+  footnotes <- sapply(parameterTable[["footnotes"]], `[[`, "text")
+  testthat::expect_true(any(endsWith(footnotes, "valid nonparametric bootstrap samples, with basic confidence intervals.")))
+})
+
+testthat::test_that("Maximum spacing can be chosen for any distribution", {
+  options <- jaspTools::analysisOptions("ContinuousDistribution")
+  options$distribution    <- "Gamma"
+  options$parametrization <- "theta"
+  options$parameters      <- list(
+    list(value = "alpha", alpha = 1, fixed = FALSE),
+    list(value = "theta", theta = 1, fixed = FALSE)
+  )
+  options$estimationVariable <- "contGamma"
+  estimates <- list()
+  for (estimator in c("maximumSpacing", "maximumLikelihood")) {
+    options$parameterEstimator <- estimator
+    set.seed(1)
+    results <- jaspTools::runAnalysis("ContinuousDistribution", "test.csv", options)
+    parameterTable <- results[["results"]][["parameterTable"]]
+    testthat::expect_identical(parameterTable[["status"]], "complete")
+    estimates[[estimator]] <- sapply(parameterTable[["data"]], `[[`, "estimate")
+  }
+
+  testthat::expect_identical(parameterTable[["footnotes"]], list())
+  testthat::expect_true(all(is.finite(estimates[["maximumSpacing"]])))
+  # both estimators are consistent, so they are close for 100 observations
+  testthat::expect_equal(estimates[["maximumSpacing"]], estimates[["maximumLikelihood"]], tolerance = 0.2)
+})
+
+testthat::test_that("Goodness-of-fit tests of the normal for more than 5000 observations give an error, but not the rest", {
+  options <- jaspTools::analysisOptions("ContinuousDistribution")
+  options$distribution       <- "Normal"
+  options$parametrization    <- "sigma"
+  options$parameters         <- normalParameters
+  options$estimationVariable <- "x"
+  options$goodnessOfFitTest  <- TRUE
+  set.seed(1)
+  data <- data.frame(x = rnorm(6000))
+  results <- jaspTools::runAnalysis("ContinuousDistribution", data, options)
+
+  # the Shapiro-Wilk test is limited to 5000 observations, and DistributionS7 computes the tests of normality together
+  table <- results[["results"]][["fitAssessment"]][["collection"]][["fitAssessment_statistics"]][["collection"]][["fitAssessment_statistics_goodnessOfFitTest"]]
+  testthat::expect_identical(table[["status"]], "error")
+  testthat::expect_match(table[["error"]][["errorMessage"]], "Try bootstrap", fixed = TRUE)
+  testthat::expect_identical(results[["results"]][["parameterTable"]][["status"]], "complete")
+})
+
+testthat::test_that("The composite goodness-of-fit tests are noted", {
+  options <- jaspTools::analysisOptions("ContinuousDistribution")
+  options$distribution    <- "Gamma"
+  options$parametrization <- "theta"
+  options$parameters      <- list(
+    list(value = "alpha", alpha = 1, fixed = FALSE),
+    list(value = "theta", theta = 1, fixed = FALSE)
+  )
+  options$estimationVariable <- "contGamma"
+  options$goodnessOfFitTest  <- TRUE
+  set.seed(1)
+  results <- jaspTools::runAnalysis("ContinuousDistribution", "test.csv", options)
+
+  table <- results[["results"]][["fitAssessment"]][["collection"]][["fitAssessment_statistics"]][["collection"]][["fitAssessment_statistics_goodnessOfFitTest"]]
+  testthat::expect_identical(table[["status"]], "complete")
+  testthat::expect_match(table[["footnotes"]][[1]][["text"]], "Braun (1980)", fixed = TRUE)
+})
+
+testthat::test_that("Invalid data give an error, but the descriptives remain", {
+  options <- jaspTools::analysisOptions("ContinuousDistribution")
+  options$distribution       <- "Normal"
+  options$parametrization    <- "sigma"
+  options$parameters         <- normalParameters
+  options$estimationVariable <- "x"
+  options$descriptivesTable  <- TRUE
+  options$pdfPlot            <- TRUE
+
+  expectDataError <- function(data, message) {
+    results <- jaspTools::runAnalysis("ContinuousDistribution", data, options)
+    testthat::expect_identical(results[["status"]], "complete")
+    parameterTable <- results[["results"]][["parameterTable"]]
+    testthat::expect_identical(parameterTable[["status"]], "error")
+    testthat::expect_match(parameterTable[["error"]][["errorMessage"]], message, fixed = TRUE)
+    testthat::expect_identical(results[["results"]][["descriptivesTable"]][["status"]], "complete")
+    testthat::expect_null(results[["results"]][["distributionPlots"]])
+  }
+
+  # a single observation
+  expectDataError(data.frame(x = c(1, NA, NA)), "Number of observations is < 2")
+  # constant data
+  expectDataError(data.frame(x = rep(3, 10)), "variance")
+  # an infinite value
+  expectDataError(data.frame(x = c(rnorm(9), Inf)), "Infinity found in x")
+
+  # data outside a support that does not depend on the parameters
   options$distribution <- "Beta"
   options$parameters   <- list(
     list(value = "alpha", alpha = 2, fixed = FALSE),
     list(value = "beta",  beta  = 2, fixed = FALSE)
   )
+  expectDataError(data.frame(x = c(-0.5, 0.2, 0.4, 0.6)), "lie outside the support of the Beta distribution")
+
+  # without the parameter table, the error is shown on its own
+  options$parameterTable <- FALSE
+  results <- jaspTools::runAnalysis("ContinuousDistribution", data.frame(x = c(-0.5, 0.2, 0.4, 0.6)), options)
+  testthat::expect_identical(results[["results"]][["fitError"]][["elementType"]], "errorMsg")
+  testthat::expect_match(results[["results"]][["fitError"]][["text"]], "lie outside the support of the Beta distribution", fixed = TRUE)
+})
+
+testthat::test_that("A support that depends on the parameters is not checked before the fit", {
+  # the estimated minimum and maximum of the uniform cover the data
+  options <- jaspTools::analysisOptions("ContinuousDistribution")
+  options$distribution <- "Uniform"
+  options$parameters   <- list(
+    list(value = "min", min = 0, fixed = FALSE),
+    list(value = "max", max = 1, fixed = FALSE)
+  )
   options$estimationVariable <- "contNormal"
+  set.seed(1)
   results <- jaspTools::runAnalysis("ContinuousDistribution", "test.csv", options)
 
-  testthat::expect_identical(results[["status"]], "validationError")
-  testthat::expect_match(results[["results"]][["errorMessage"]], "Could not fit distribution Beta", fixed = TRUE)
+  testthat::expect_identical(results[["results"]][["parameterTable"]][["status"]], "complete")
+})
+
+testthat::test_that("Data outside the support of the assessment variable give an error on the fit assessment", {
+  options <- jaspTools::analysisOptions("ContinuousDistribution")
+  options$distribution    <- "Exponential"
+  options$parametrization <- "lambda"
+  options$parameters      <- list(list(value = "lambda", lambda = 1, fixed = FALSE))
+  options$estimationVariable    <- "contGamma"
+  options$fitAssessmentVariable <- "contNormal"
+  options$modelFitTable         <- TRUE
+  set.seed(1)
+  results <- jaspTools::runAnalysis("ContinuousDistribution", "test.csv", options)
+
+  testthat::expect_identical(results[["results"]][["parameterTable"]][["status"]], "complete")
+  error <- results[["results"]][["fitAssessment"]][["collection"]][["fitAssessment_error"]]
+  testthat::expect_identical(error[["elementType"]], "errorMsg")
+  testthat::expect_match(error[["text"]], "lie outside the support of the Exponential distribution", fixed = TRUE)
 })

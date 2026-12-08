@@ -175,7 +175,7 @@ Section
 			info:			qsTr("Quantiles at which the density is highlighted: as a point in the probability density plot, and as the slope of a tangent in the cumulative distribution plot.")
 			rowComponent:	RowLayout
 			{
-				spacing: 10 * preferencesModel.uiScale
+				spacing: 10 * jaspTheme.uiScale
 				FormulaField	{ name: "point"; defaultValue: "0" }
 				ColorOption	{ buttonInfo: qsTr("Color in which the density is highlighted.") }
 			}
@@ -190,7 +190,7 @@ Section
 			info:			qsTr("Intervals whose probability is highlighted in the probability density and cumulative distribution plots. Use -Inf or Inf to leave the interval unbounded on that side (e.g., to highlight a tail).")
 			rowComponent:	RowLayout
 			{
-				spacing: 10 * preferencesModel.uiScale
+				spacing: 10 * jaspTheme.uiScale
 				// narrower than the default, so that both limits and the color fit within the column
 				FormulaField { name: "min"; defaultValue: "-Inf";	fieldWidth: jaspTheme.textFieldWidth / 3 }
 				FormulaField { name: "max"; defaultValue: "Inf";	fieldWidth: jaspTheme.textFieldWidth / 3 }

@@ -76,7 +76,8 @@ Section
 				name:				"qqPlotCi"
 				label:				qsTr("Confidence interval")
 				childrenOnSameRow:	true
-				CIField { name: "qqPlotCiLevel" }
+				info:				qsTr("Displays a pointwise confidence band around the theoretical quantiles.")
+				CIField { name: "qqPlotCiLevel"; info: qsTr("Confidence level of the band.") }
 			}
 		}
 
@@ -84,13 +85,14 @@ Section
 		{
 			name:	"ppPlot"
 			label:	qsTr("P-P plot")
-			info:	qsTr("Displays the probability-probability plot. The *x*-axis shows the theoretical value of the cumulative distribution function of the data points under the distribution, the *y*-axis shows the empirical percentiles of the variable.")
+			info:	qsTr("Displays the probability-probability plot. The *x*-axis shows the empirical percentiles of the variable, the *y*-axis shows the theoretical value of the cumulative distribution function of the data points under the distribution.")
 			CheckBox
 			{
 				name:				"ppPlotCi"
 				label:				qsTr("Confidence interval")
 				childrenOnSameRow:	true
-				CIField { name: "ppPlotCiLevel" }
+				info:				qsTr("Displays a pointwise confidence band around the theoretical cumulative probabilities.")
+				CIField { name: "ppPlotCiLevel"; info: qsTr("Confidence level of the band.") }
 			}
 		}
 	}
@@ -140,7 +142,7 @@ Section
 					label:				qsTr("Parametric bootstrap")
 					childrenOnSameRow:	true
 					info:				qsTr("p-values of the Kolmogorov-Smirnov, and Cramér-von Mises and Anderson-Darling tests for a simple null hypothesis, obtained by parametric bootstrap. The bootstrap takes into account whether the distribution was fitted to the variable on which the fit is assessed: if so, the distribution is re-estimated on each bootstrap sample.")
-					IntegerField { name: "goodnessOfFitTestBootstrapSamples"; label: qsTr("with"); afterLabel: qsTr("samples"); defaultValue: 1000; min: 100 }
+					IntegerField { name: "goodnessOfFitTestBootstrapSamples"; label: qsTr("with"); afterLabel: qsTr("samples"); defaultValue: 1000; min: 100; info: qsTr("Number of parametric bootstrap samples.") }
 				}
 			}
 		}

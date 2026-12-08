@@ -53,7 +53,7 @@ Section
 		{
 			name:		"parameterEstimator"
 			label:		qsTr("Method")
-			info:		qsTr("How the parameters are estimated. Default uses maximum spacing for shifted distributions, and otherwise the bias-corrected estimator if available (e.g., normal, exponential), and maximum likelihood if not.")
+			info:		qsTr("How the parameters are estimated. Default uses maximum spacing for shifted distributions (except the shifted exponential), and otherwise the bias-corrected estimator if available (e.g., normal, exponential), and maximum likelihood if not.")
 			values:
 			[
 				{ label: qsTr("Default"),				value: "default"			},
@@ -88,7 +88,7 @@ Section
 			label:		qsTr("Quantify uncertainty")
 			info:		qsTr("Displays the uncertainty about the estimated parameters (e.g., standard errors and confidence intervals) in the parameter table.")
 
-			CIField { name: "parameterUncertaintyCiLevel"; label: qsTr("Confidence level") }
+			CIField { name: "parameterUncertaintyCiLevel"; label: qsTr("Confidence level"); info: qsTr("Confidence level of the confidence intervals.") }
 
 			DropDown
 			{

@@ -22,7 +22,7 @@ import JASP.Controls
 
 Section
 {
-	title:		qsTr("Advanced options")
+	title:		qsTr("Advanced Options")
 	info:		qsTr("Options for repeatability of random results.")
 
 	SetSeed { }

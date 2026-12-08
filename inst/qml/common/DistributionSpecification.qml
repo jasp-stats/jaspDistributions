@@ -83,7 +83,7 @@ Column
 			"default": [
 				{ value: "mu",		label: qsTr("μ (location)"),	min: -Infinity,	defaultValue: 0 },
 				{ value: "sigma",	label: qsTr("σ (scale)"),		min: 0,			defaultValue: 1 },
-				{ value: "lambda",	label: qsTr("λ (skew)"),		min: -1,		defaultValue: 0 },
+				{ value: "lambda",	label: qsTr("λ (skew)"),		min: -1,	max: 1,	defaultValue: 0 },
 				{ value: "p",		label: qsTr("p (kurtosis)"),	min: 0,			defaultValue: 2 },
 				{ value: "q",		label: qsTr("q (kurtosis)"),	min: 0,			defaultValue: 2 }
 			]
@@ -194,21 +194,21 @@ Column
 		},
 		"InverseGamma"				: {
 			"parametrization": [
-				{ label: qsTr("α (shape), θ (scale)"),	value: "theta"	},
-				{ label: qsTr("α (shape), λ (rate)"),	value: "lambda"	},
-				{ label: qsTr("α (shape), μ (mean)"),	value: "mu"		}
+				{ label: qsTr("α (shape), θ (scale of 1/x)"),	value: "theta"	},
+				{ label: qsTr("α (shape), λ (rate of 1/x)"),	value: "lambda"	},
+				{ label: qsTr("α (shape), μ (mean of 1/x)"),	value: "mu"		}
 			],
 			"theta": [
 				{ value: "alpha",	label: qsTr("α (shape)"),	min: 0,	defaultValue: 2 },
-				{ value: "theta",	label: qsTr("θ (scale)"),	min: 0,	defaultValue: 1 }
+				{ value: "theta",	label: qsTr("θ (scale of 1/x)"),	min: 0,	defaultValue: 1 }
 			],
 			"lambda": [
 				{ value: "alpha",	label: qsTr("α (shape)"),	min: 0,	defaultValue: 2 },
-				{ value: "lambda",	label: qsTr("λ (rate)"),	min: 0,	defaultValue: 1 }
+				{ value: "lambda",	label: qsTr("λ (rate of 1/x)"),	min: 0,	defaultValue: 1 }
 			],
 			"mu": [
 				{ value: "alpha",	label: qsTr("α (shape)"),	min: 0,	defaultValue: 2 },
-				{ value: "mu",		label: qsTr("μ (mean)"),	min: 0,	defaultValue: 1 }
+				{ value: "mu",		label: qsTr("μ (mean of 1/x)"),	min: 0,	defaultValue: 1 }
 			]
 		},
 		"Gompertz"					: {
@@ -345,23 +345,23 @@ Column
 		},
 		"ShiftedInverseGamma"		: {
 			"parametrization": [
-				{ label: qsTr("α (shape), θ (scale), shift"),	value: "theta"	},
-				{ label: qsTr("α (shape), λ (rate), shift"),	value: "lambda"	},
-				{ label: qsTr("α (shape), μ (mean), shift"),	value: "mu"		}
+				{ label: qsTr("α (shape), θ (scale of 1/x), shift"),	value: "theta"	},
+				{ label: qsTr("α (shape), λ (rate of 1/x), shift"),	value: "lambda"	},
+				{ label: qsTr("α (shape), μ (mean of 1/x), shift"),	value: "mu"		}
 			],
 			"theta": [
 				{ value: "alpha",	label: qsTr("α (shape)"),	min: 0,			defaultValue: 2 },
-				{ value: "theta",	label: qsTr("θ (scale)"),	min: 0,			defaultValue: 1 },
+				{ value: "theta",	label: qsTr("θ (scale of 1/x)"),	min: 0,			defaultValue: 1 },
 				{ value: "shift",	label: qsTr("shift"),		min: -Infinity,	defaultValue: 0 }
 			],
 			"lambda": [
 				{ value: "alpha",	label: qsTr("α (shape)"),	min: 0,			defaultValue: 2 },
-				{ value: "lambda",	label: qsTr("λ (rate)"),	min: 0,			defaultValue: 1 },
+				{ value: "lambda",	label: qsTr("λ (rate of 1/x)"),	min: 0,			defaultValue: 1 },
 				{ value: "shift",	label: qsTr("shift"),		min: -Infinity,	defaultValue: 0 }
 			],
 			"mu": [
 				{ value: "alpha",	label: qsTr("α (shape)"),	min: 0,			defaultValue: 2 },
-				{ value: "mu",		label: qsTr("μ (mean)"),	min: 0,			defaultValue: 1 },
+				{ value: "mu",		label: qsTr("μ (mean of 1/x)"),	min: 0,			defaultValue: 1 },
 				{ value: "shift",	label: qsTr("shift"),		min: -Infinity,	defaultValue: 0 }
 			]
 		},
@@ -417,6 +417,7 @@ Column
 			name: "distribution"
 			addEmptyValue: true
 			placeholderText: qsTr("<Select a distribution>")
+			info: qsTr("The continuous distribution. Its parameters can be changed under \"Show parameter settings\".")
 			values: [
 				// Unbounded
 				{ label: qsTr("Normal"),						value: "Normal"						},
@@ -496,6 +497,7 @@ Column
 			name:		"parametrization"
 			label:		qsTr("Parameters")
 			visible:	hasParametrization
+			info:		qsTr("The parametrization of the distribution, i.e., which set of parameters is used to specify it. The parametrizations describe the same distributions.")
 			values:		hasParametrization ? distribution.parameters["parametrization"] : []
 
 			property bool hasParametrization: distribution.parameters.hasOwnProperty("parametrization")
@@ -511,6 +513,7 @@ Column
 			name:				"parameters"
 			addItemManually:	false
 			visible:			values.length > 0
+			info:				qsTr("The values of the parameters. If parameters are estimated from data, these are the starting values of the free parameters. Fixed: the parameter is held at the specified value and is not estimated.")
 
 
 			rowComponent: Row
@@ -518,7 +521,7 @@ Column
 				spacing:		10 * jaspTheme.uiScale
 				Label			{ width: 100 * jaspTheme.uiScale;	text: rowLabel }
 				// "?." because rowIndex can briefly be out of range while the rows change with the parametrization
-				DoubleField		{ name: rowValue;					min: parametrization.parametersSettings[rowIndex]?.min ?? 0;    defaultValue: parametrization.parametersSettings[rowIndex]?.defaultValue ?? 0 }
+				DoubleField		{ name: rowValue;					min: parametrization.parametersSettings[rowIndex]?.min ?? 0;	max: parametrization.parametersSettings[rowIndex]?.max ?? Infinity;	defaultValue: parametrization.parametersSettings[rowIndex]?.defaultValue ?? 0 }
 				// e.g., one of the drift rate, threshold, and noise of the Wald distribution must be fixed
 				CheckBox		{ name: "fixed";					label: qsTr("Fixed");	checked: parametrization.parametersSettings[rowIndex]?.fixed ?? false }
 			}

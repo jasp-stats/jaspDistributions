@@ -36,7 +36,7 @@
       "RemoteUsername": "Kucharssim",
       "RemoteRepo": "DistributionS7",
       "RemoteRef": "main",
-      "RemoteSha": "c7993f44923d5655e94f96b734feb22232bca01a",
+      "RemoteSha": "322bc1ec5fff270effb8f2cfbda37bbe8e2ce922",
       "Requirements": [
         "R",
         "Rdpack",
@@ -54,7 +54,7 @@
         "sgt",
         "sn"
       ],
-      "Hash": "621b8e8edfe822ef6b52cf0f548e5d1d"
+      "Hash": "49d6db4713a56e40ea064bf135e4214d"
     },
     "Formula": {
       "Package": "Formula",
