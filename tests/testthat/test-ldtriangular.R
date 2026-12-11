@@ -37,18 +37,21 @@ test_that("Descriptives table results match", {
   jaspTools::expect_snapshot_table(table, "descriptives")
 })
 
-# Skip on Windows and Linux due to unknown error
-testthat::skip_on_os(c("windows", "linux"))
+# The Linux fit does not return parameter estimates for this fixture.
+testthat::skip_on_os("linux")
 
 test_that("Estimated Parameters table results match", {
-  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_estParametersTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(-0.445691801841425, -0.48965627859016, "a", 0.0224312676638557,
-                                      -0.40172732509269, 0.463269455910836, 0.416904258284535, "b",
-                                      0.0236561477619099, 0.509634653537137, -0.0111069677467409,
-                                      -0.0357020423351634, "c", 0.0125487380290788, 0.0134881068416816
-                                 ))
+  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_estParametersTable"]]
+  jaspTools::expect_snapshot_table(table, "estimated-parameters")
 })
+
+test_that("Fit Statistics table results match", {
+  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_mleFitAssessment"]][["collection"]][["mleContainer_mleFitAssessment_fitStatisticsTable"]]
+  jaspTools::expect_snapshot_table(table, "fit-statistics")
+})
+
+# The plot references are validated on macOS.
+testthat::skip_on_os("windows")
 
 test_that("Empirical vs. Theoretical CDF plot matches", {
   plotName <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_mleFitAssessment"]][["collection"]][["mleContainer_mleFitAssessment_estCDF"]][["data"]]
@@ -60,15 +63,6 @@ test_that("Histogram vs. Theoretical PDF plot matches", {
   plotName <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_mleFitAssessment"]][["collection"]][["mleContainer_mleFitAssessment_estPDF"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "histogram-vs-theoretical-pdf")
-})
-
-test_that("Fit Statistics table results match", {
-  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_mleFitAssessment"]][["collection"]][["mleContainer_mleFitAssessment_fitStatisticsTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.805380860361372, 0.0641281799568325, "Kolmogorov-Smirnov", 0,
-                                      0, 0, 0.954894076878001, 0.20166806584913, "Cram<unicode>r-von Mises",
-                                      0, 0, 0, 0.487459168530475, 2.29782252232731, "Anderson-Darling"
-                                 ))
 })
 
 test_that("P-P plot matches", {
