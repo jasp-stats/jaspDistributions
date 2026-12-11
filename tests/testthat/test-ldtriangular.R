@@ -33,11 +33,8 @@ results <- jaspTools::runAnalysis("LDtriangular",
 
 
 test_that("Descriptives table results match", {
-  table <- results[["results"]][["dataContainer"]][["collection"]][["dataContainer_summary"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.436392140930151, 0.0115505028240268, -0.00614120299064866, -0.418182054949254,
-                                      -0.0980870976209011, 0.158824002459433, 100, 0.181003492767002,
-                                      0.0327622643938541, "triangular"))
+  table <- results[["results"]][["dataContainer"]][["collection"]][["dataContainer_summary"]]
+  jaspTools::expect_snapshot_table(table, "descriptives")
 })
 
 # Skip on Windows and Linux due to unknown error

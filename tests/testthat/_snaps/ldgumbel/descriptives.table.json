@@ -1,0 +1,85 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "max": 4.812583281313716,
+      "mean": 0.5830001831711201,
+      "median": 0.3315633119422804,
+      "min": -1.4616852439098307,
+      "quantile25": -0.12209180399211544,
+      "quantile75": 1.3279844096574656,
+      "sampleSize": 100,
+      "sd": 1.0780691417199535,
+      "var": 1.162233074328797,
+      "variable": "gumbel"
+    }
+  ],
+  "footnotes": [],
+  "name": "dataContainer_summary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "variable",
+        "title": "Variable",
+        "type": "string"
+      },
+      {
+        "name": "sampleSize",
+        "title": "n",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "var",
+        "title": "Variance",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "Std. deviation",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "min",
+        "title": "Minimum",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "quantile25",
+        "title": "25% Quantile",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "median",
+        "title": "Median",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "quantile75",
+        "title": "75% Quantile",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "max",
+        "title": "Maximum",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Descriptives"
+}

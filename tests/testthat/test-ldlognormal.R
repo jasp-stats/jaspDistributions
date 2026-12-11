@@ -32,12 +32,8 @@ results <- jaspTools::runAnalysis("LDlognormal", "Distributions.csv", options)
 
 
 test_that("Estimated Parameters table results match", {
-  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_estParametersTable"]][["data"]]
-  expect_equal_tables(
-    table,
-    list(1.3354280652634, 1.20053926333737, "<unicode>", 0.0688220819311008,
-         1.47031686718942, 0.688220819309187, 0.592840478115927, "<unicode>",
-         0.0486643336028662, 0.783601160502447))
+  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_estParametersTable"]]
+  jaspTools::expect_snapshot_table(table, "estimated-parameters")
 })
 
 test_that("Empirical vs. Theoretical CDF plot matches", {
@@ -53,14 +49,8 @@ test_that("Histogram vs. Theoretical PDF plot matches", {
 })
 
 test_that("Fit Statistics table results match", {
-  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_mleFitAssessment"]][["collection"]][["mleContainer_mleFitAssessment_fitStatisticsTable"]][["data"]]
-  expect_equal_tables(
-    table,
-    list(0.243123077950683, 0.102604263020958, "Kolmogorov-Smirnov", 0,
-         0, 0, 0.987678982847292, 0.163289554291844, "Cram<unicode>r-von Mises",
-         0, 0, 0, 0.566942803300319, 2.11979202254558, "Anderson-Darling"
-    )
-    )
+  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_mleFitAssessment"]][["collection"]][["mleContainer_mleFitAssessment_fitStatisticsTable"]]
+  jaspTools::expect_snapshot_table(table, "fit-statistics")
 })
 
 test_that("P-P plot matches", {

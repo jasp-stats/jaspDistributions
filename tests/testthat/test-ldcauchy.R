@@ -29,19 +29,13 @@ set.seed(1)
 results <- jaspTools::runAnalysis("LDcauchy", "Distributions.csv", options)
 
 test_that("Descriptives table results match", {
-  table <- results[["results"]][["dataContainer"]][["collection"]][["dataContainer_summary"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(36.2706307848376, -2.21047644001841, -0.238122673749703, -170.103213735222,
-                                      -1.49213653555073, 0.777614680002567, 100, 17.8875632342448,
-                                      319.964918459107, "t100(df=1,ncp=0)"))
+  table <- results[["results"]][["dataContainer"]][["collection"]][["dataContainer_summary"]]
+  jaspTools::expect_snapshot_table(table, "descriptives")
 })
 
 test_that("Estimated Parameters table results match", {
-  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_estParametersTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(-0.214494152207743, -0.523363100276388, "<unicode>", 0.157589093730785,
-                                      0.0943747958609021, 1.06088802603198, 0.779318867784055, "<unicode>",
-                                      0.143660373593039, 1.34245718427991))
+  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_estParametersTable"]]
+  jaspTools::expect_snapshot_table(table, "estimated-parameters")
 })
 
 test_that("Empirical vs. Theoretical CDF plot matches", {
@@ -57,12 +51,8 @@ test_that("Histogram vs. Theoretical PDF plot matches", {
 })
 
 test_that("Fit Statistics table results match", {
-  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_mleFitAssessment"]][["collection"]][["mleContainer_mleFitAssessment_fitStatisticsTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.819284337511515, 0.0632007846227305, "Kolmogorov-Smirnov", 0,
-                                      0, 0, 0.426546537684827, 0.441912264691819, "Cram<unicode>r-von Mises",
-                                      0, 0, 0, 0.955803703285452, 1.19614536214471, "Anderson-Darling"
-                                 ))
+  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_mleFitAssessment"]][["collection"]][["mleContainer_mleFitAssessment_fitStatisticsTable"]]
+  jaspTools::expect_snapshot_table(table, "fit-statistics")
 })
 
 test_that("P-P plot matches", {

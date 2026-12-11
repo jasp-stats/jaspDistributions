@@ -1,0 +1,81 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "central": 0.13041510967589587,
+      "moment": 1,
+      "raw": 0.13041510967589587
+    },
+    {
+      "central": 0.82808243717973,
+      "moment": 2,
+      "raw": 0.8450905380115059
+    },
+    {
+      "central": -0.04769788779671597,
+      "moment": 3,
+      "raw": 0.27850361113507166
+    },
+    {
+      "central": 2.01019716268452,
+      "moment": 4,
+      "raw": 2.070108994636608
+    },
+    {
+      "central": -0.29270150153892965,
+      "moment": 5,
+      "raw": 1.0283919436804376
+    },
+    {
+      "central": 7.134432079410164,
+      "moment": 6,
+      "raw": 7.419722522324584
+    },
+    {
+      "central": -1.6833895837211286,
+      "moment": 7,
+      "raw": 4.881363721806659
+    },
+    {
+      "central": 29.97722360551527,
+      "moment": 8,
+      "raw": 31.62287675373195
+    },
+    {
+      "central": -9.625859560737174,
+      "moment": 9,
+      "raw": 25.856945687375273
+    },
+    {
+      "central": 137.39543241660488,
+      "moment": 10,
+      "raw": 147.76998226436672
+    }
+  ],
+  "footnotes": [],
+  "name": "dataContainer_moments",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "moment",
+        "title": "Moment",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "raw",
+        "title": "Raw",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "central",
+        "title": "Central",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Observed Moments"
+}

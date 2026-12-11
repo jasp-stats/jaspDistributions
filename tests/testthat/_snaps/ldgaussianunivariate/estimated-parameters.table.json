@@ -1,0 +1,76 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "estimate": 0.13041510967589587,
+      "lower": -0.051056355290047706,
+      "parName": "μ",
+      "se": 0.09145747133187924,
+      "upper": 0.31188657464183944
+    },
+    {
+      ".footnotes": {
+        "estimate": [
+          0
+        ]
+      },
+      "estimate": 0.8364469062421515,
+      "lower": 0.6448135914452285,
+      "parName": "σ²",
+      "se": 0.11888738640284055,
+      "upper": 1.128776232602581
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": [
+        "estimate"
+      ],
+      "myOrder": 25,
+      "rows": [
+        "scale"
+      ],
+      "symbol": 0,
+      "text": "Unbiased with Bessel's correction."
+    }
+  ],
+  "name": "mleContainer_estParametersTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "parName",
+        "title": "Parameter",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Estimated Parameters"
+}

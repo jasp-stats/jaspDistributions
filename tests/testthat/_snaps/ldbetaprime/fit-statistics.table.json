@@ -1,0 +1,83 @@
+{
+  "casesAcrossColumns": false,
+  "citation": [
+    "Braun, H. (1980) A simple method for testing goodness-of-fit in the presence of nuisance parameters. Journal of the Royal Statistical Society 42, 53–63.",
+    "Julian Faraway, George Marsaglia, John Marsaglia and Adrian Baddeley (2017). goftest: Classical Goodness-of-Fit Tests for Univariate Distributions. R package version 1.1-1. https://CRAN.R-project.org/package=goftest"
+  ],
+  "data": [
+    {
+      "p.value": 0.996968032373022,
+      "statistic": 0.040214973407547865,
+      "test": "Kolmogorov-Smirnov"
+    },
+    {
+      ".footnotes": {
+        "p.value": [
+          0
+        ],
+        "statistic": [
+          0
+        ],
+        "test": [
+          0
+        ]
+      },
+      "p.value": 0.8736055583226544,
+      "statistic": 0.2515178936606135,
+      "test": "Cramér-von Mises"
+    },
+    {
+      ".footnotes": {
+        "p.value": [
+          0
+        ],
+        "statistic": [
+          0
+        ],
+        "test": [
+          0
+        ]
+      },
+      "p.value": 0.635982846362071,
+      "statistic": 1.9741093280155972,
+      "test": "Anderson-Darling"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 12,
+      "rows": [
+        "andersonDarling",
+        "cramerVonMisses"
+      ],
+      "symbol": 0,
+      "text": "Using Brown (1980) approximation which tends to be innacurate for small sample sizes."
+    }
+  ],
+  "name": "mleContainer_mleFitAssessment_fitStatisticsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "test",
+        "title": "Test",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "statistic",
+        "title": "Statistic",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p.value",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Fit Statistics"
+}
