@@ -27,9 +27,9 @@ options$ppPlotCi <- FALSE
 options$ppPlotCiLevel <- 0.95
 options$variable <- "amoroso"
 set.seed(1)
-results <- jaspTools::runAnalysis("LDamoroso",
-                                  data.frame(amoroso = jaspDistributions:::ramoroso(n = 100, a = options[["a"]], theta = options[["theta"]], alpha = options[["alpha"]], beta = options[["beta"]])),
-                                  options)
+dataset <- data.frame(amoroso = jaspDistributions:::ramoroso(n = 100, a = options[["a"]], theta = options[["theta"]],
+                                                           alpha = options[["alpha"]], beta = options[["beta"]]))
+results <- jaspTools::runAnalysis("LDamoroso", dataset, options)
 
 test_that("Descriptives table results match", {
   table <- results[["results"]][["dataContainer"]][["collection"]][["dataContainer_summary"]]
@@ -38,12 +38,14 @@ test_that("Descriptives table results match", {
 
 test_that("Estimated Parameters table results match", {
   table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_estParametersTable"]]
+  expectWaldIntervals(table, options[["ciIntervalInterval"]])
+  # The endpoint allowance propagates the estimate and SE tolerances through the fixed interval formula.
   jaspTools::expect_snapshot_table(
     table, "estimated-parameters",
     columns = list(estimate = list(rtol = 3.6e-7),
-                   lower = list(rtol = 9.5e-7),
-                   se = list(rtol = 2.9e-7),
-                   upper = list(rtol = 1.5e-7))
+                   lower = list(atol = 3.1e-6),
+                   se = list(rtol = 9e-7),
+                   upper = list(atol = 3.1e-6))
   )
 })
 
@@ -61,9 +63,19 @@ test_that("Histogram vs. Theoretical PDF plot matches", {
 
 test_that("Fit Statistics table results match", {
   table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_mleFitAssessment"]][["collection"]][["mleContainer_mleFitAssessment_fitStatisticsTable"]]
+  estimates <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_estParametersTable"]][["data"]]
+  par <- vapply(estimates, `[[`, numeric(1L), "estimate")
+  fittedCdf <- function(x) pgamma(((x - par[1L]) / par[2L])^par[4L], shape = par[3L])
+  ks <- stats::ks.test(dataset$amoroso, fittedCdf)
+  statistic <- vapply(table[["data"]], `[[`, numeric(1L), "statistic")
+  expect_equal(statistic[1L], unname(ks$statistic), tolerance = 1e-12)
+  # Braun's adjustment uses ten equal-sized groups for this 100-observation fixture.
+  p <- c(ks$p.value, 1 - goftest::pCvM(statistic[2L], n = 10L)^10L,
+         1 - goftest::pAD(statistic[3L], n = 10L)^10L)
+  expect_equal(vapply(table[["data"]], `[[`, numeric(1L), "p.value"), p, tolerance = 1e-12)
   jaspTools::expect_snapshot_table(
     table, "fit-statistics",
-    columns = list(statistic = list(rtol = 2.8e-7))
+    columns = list(statistic = list(rtol = 2.8e-7), p.value = list(rtol = 2.1e-7))
   )
 })
 

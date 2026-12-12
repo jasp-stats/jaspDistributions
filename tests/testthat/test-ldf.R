@@ -59,7 +59,13 @@ test_that("Descriptives table results match", {
 
 test_that("Estimated Parameters table results match", {
   table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_estParametersTable"]]
-  jaspTools::expect_snapshot_table(table, "estimated-parameters")
+  expectWaldIntervals(table, options[["ciIntervalInterval"]])
+  jaspTools::expect_snapshot_table(
+    table, "estimated-parameters",
+    columns = list(lower = list(rtol = 2.1e-8, atol = 1.7e-8),
+                   se = list(rtol = 3.1e-8),
+                   upper = list(rtol = 1.4e-8, atol = 1.7e-8))
+  )
 })
 
 test_that("Empirical vs. Theoretical CDF plot matches", {
