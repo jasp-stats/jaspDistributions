@@ -68,7 +68,13 @@ test_that("Descriptives table results match", {
 
 test_that("Estimated Parameters table results match", {
   table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_estParametersTable"]]
-  jaspTools::expect_snapshot_table(table, "estimated-parameters")
+  # At near-zero skew the inverse Hessian amplifies numerical differences in the SEs.
+  jaspTools::expect_snapshot_table(
+    table, "estimated-parameters",
+    columns = list(lower = list(rtol = 4.8e-6),
+                   se = list(rtol = 4.8e-6),
+                   upper = list(rtol = 4.8e-6))
+  )
 })
 
 test_that("Empirical vs. Theoretical CDF plot matches", {

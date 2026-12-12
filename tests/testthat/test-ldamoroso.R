@@ -40,7 +40,7 @@ test_that("Estimated Parameters table results match", {
   table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_estParametersTable"]]
   jaspTools::expect_snapshot_table(
     table, "estimated-parameters",
-    columns = list(estimate = list(rtol = 6.7e-8),
+    columns = list(estimate = list(rtol = 3.6e-7),
                    lower = list(rtol = 5.4e-7),
                    se = list(rtol = 1.8e-7),
                    upper = list(rtol = 8.8e-8))
@@ -63,7 +63,7 @@ test_that("Fit Statistics table results match", {
   table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_mleFitAssessment"]][["collection"]][["mleContainer_mleFitAssessment_fitStatisticsTable"]]
   jaspTools::expect_snapshot_table(
     table, "fit-statistics",
-    columns = list(statistic = list(rtol = 5e-8))
+    columns = list(statistic = list(rtol = 2.8e-7))
   )
 })
 

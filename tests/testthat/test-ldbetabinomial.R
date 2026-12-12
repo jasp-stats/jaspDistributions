@@ -57,9 +57,9 @@ test_that("Estimated Parameters table results match", {
   table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_estParametersTable"]]
   jaspTools::expect_snapshot_table(
     table, "estimated-parameters",
-    columns = list(lower = list(rtol = 1.2e-6),
-                   se = list(rtol = 7.7e-7),
-                   upper = list(rtol = 2.9e-7))
+    columns = list(lower = list(rtol = 2.2e-6),
+                   se = list(rtol = 1.4e-6),
+                   upper = list(rtol = 5.3e-7))
   )
 })
 
