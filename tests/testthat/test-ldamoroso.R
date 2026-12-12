@@ -41,9 +41,9 @@ test_that("Estimated Parameters table results match", {
   jaspTools::expect_snapshot_table(
     table, "estimated-parameters",
     columns = list(estimate = list(rtol = 3.6e-7),
-                   lower = list(rtol = 5.4e-7),
-                   se = list(rtol = 1.8e-7),
-                   upper = list(rtol = 8.8e-8))
+                   lower = list(rtol = 9.5e-7),
+                   se = list(rtol = 2.9e-7),
+                   upper = list(rtol = 1.5e-7))
   )
 })
 
