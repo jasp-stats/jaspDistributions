@@ -42,25 +42,23 @@ test_that("Bar plot matches", {
 })
 
 test_that("Observed Moments table results match", {
-  table <- results[["results"]][["dataContainer"]][["collection"]][["dataContainer_moments"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(3.59, 1, 3.59, 14.1819, 2, 27.07))
+  table <- results[["results"]][["dataContainer"]][["collection"]][["dataContainer_moments"]]
+  jaspTools::expect_snapshot_table(table, "observed-moments")
 })
 
 test_that("Descriptives table results match", {
-  table <- results[["results"]][["dataContainer"]][["collection"]][["dataContainer_summary"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(17, 3.59, 3, 0, 0, 5.25, 100, 3.78485818956953, 14.3251515151515,
-                                      "zinb"))
+  table <- results[["results"]][["dataContainer"]][["collection"]][["dataContainer_summary"]]
+  jaspTools::expect_snapshot_table(table, "descriptives")
 })
 
 test_that("Estimated Parameters table results match", {
-  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_estParametersTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.217029435842974, 0.105171451993197, "<unicode>", 0.0570714486246166,
-                                      0.32888741969275, 2.29678654865155, 0.703782411047027, "k",
-                                      0.812772147942481, 3.88979068625607, 0.333741786281988, 0.188494403467786,
-                                      "p", 0.0741071692948929, 0.478989169096191))
+  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_estParametersTable"]]
+  jaspTools::expect_snapshot_table(
+    table, "estimated-parameters",
+    columns = list(lower = list(rtol = 1e-7),
+                   se = list(rtol = 4.3e-8),
+                   upper = list(rtol = 1.8e-8))
+  )
 })
 
 test_that("Empirical vs. Theoretical CDF plot matches", {
@@ -76,9 +74,8 @@ test_that("Histogram vs. Theoretical PMF plot matches", {
 })
 
 test_that("Fit Statistics table results match", {
-  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_mleFitAssessment"]][["collection"]][["mleContainer_mleFitAssessment_fitStatisticsTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.700143851291686, 10.8196301014598, "Chi-square"))
+  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_mleFitAssessment"]][["collection"]][["mleContainer_mleFitAssessment_fitStatisticsTable"]]
+  jaspTools::expect_snapshot_table(table, "fit-statistics")
 })
 
 test_that("P-P plot matches", {

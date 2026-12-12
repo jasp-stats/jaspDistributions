@@ -1,0 +1,85 @@
+{
+  "casesAcrossColumns": false,
+  "citation": [
+    "John Fox and Sanford Weisberg (2011). An R Companion to Applied Regression, Second Edition. Thousand Oaks CA: Sage. URL: http://socserv.socsci.mcmaster.ca/jfox/Books/Companion.",
+    "Marie Laure Delignette-Muller, Christophe Dutang (2015). fitdistrplus: An R Package for Fitting Distributions. Journal of Statistical Software, 64(4), 1-34. URL: http://www.jstatsoft.org/v64/i04/."
+  ],
+  "data": [
+    {
+      "estimate": 0.00752672657502199,
+      "lower": -0.3712645718545072,
+      "parName": "ξ",
+      "se": 0.19326441782470838,
+      "upper": 0.3863180250045512
+    },
+    {
+      "estimate": 0.7750194767296704,
+      "lower": 0.5066242078706753,
+      "parName": "ω",
+      "se": 0.13693887794676984,
+      "upper": 1.0434147455886655
+    },
+    {
+      "estimate": -0.13954000313044385,
+      "lower": -0.6491078817198297,
+      "parName": "α",
+      "se": 0.259988388872853,
+      "upper": 0.37002787545894206
+    },
+    {
+      "estimate": 0.9955138630803008,
+      "lower": 0.6400182755670834,
+      "parName": "df",
+      "se": 0.18137863262657955,
+      "upper": 1.3510094505935182
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Standard errors and confidence intervals were calculated using the delta method."
+    }
+  ],
+  "name": "mleContainer_estParametersTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "parName",
+        "title": "Parameter",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Estimated Parameters"
+}
