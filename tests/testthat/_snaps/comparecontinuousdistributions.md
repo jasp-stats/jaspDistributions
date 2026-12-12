@@ -14,15 +14,6 @@
     Code
       table
     Output
-           estimate key     label           name   
-      [1,] 1.901867 "alpha" "\\(\\alpha\\)" "shape"
-      [2,] 1.068929 "theta" "\\(\\theta\\)" "scale"
-
----
-
-    Code
-      table
-    Output
       [[1]]
       [[1]]$p_value
       [1] 0.72
