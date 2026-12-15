@@ -40,23 +40,17 @@ test_that("LDgaussianunivariate results match", {
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "analysis-1_figure-2_histogram")
 
-  table <- results[["results"]][["dataContainer"]][["collection"]][["dataContainer_moments"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(-0.260724020272411, 1, -0.260724020272411, 0.0998071124931622,
-     2, 0.167784127240172))
+  snapshotTableNode <- results[["results"]][["dataContainer"]][["collection"]][["dataContainer_moments"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "moments")
 
-  table <- results[["results"]][["dataContainer"]][["collection"]][["dataContainer_summary"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(2.40161776050478, -0.260724020272411, -0.3041839236, -2.2146998871775,
-     -0.3041839236, -0.3041839236, 1000, 0.316080716768164, 0.0999070195126765,
-     "Normal100(mu=0,sigma=1)"))
+  snapshotTableNode <- results[["results"]][["dataContainer"]][["collection"]][["dataContainer_summary"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "summary")
 
-  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_estParametersTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(-0.260724020272411, -0.280328500191074, "<unicode>", 0.00999035096946868,
-     -0.241119540353748, 0.0998071124931638, 0.0916934297636449,
-     "<unicode><unicode>", 0.00446350976345366, 0.109281729329883
-    ))
+  snapshotTableNode <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_estParametersTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "est-parameters")
 
   plotName <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_mleFitAssessment"]][["collection"]][["mleContainer_mleFitAssessment_estCDF"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
@@ -66,12 +60,9 @@ test_that("LDgaussianunivariate results match", {
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "analysis-1_figure-4_histogram-vs-theoretical-pdf")
 
-  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_mleFitAssessment"]][["collection"]][["mleContainer_mleFitAssessment_fitStatisticsTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(3.51317555395312e-206, 0.486707898021307, "Kolmogorov-Smirnov",
-     7.37e-10, 63.6892893495391, "Cram<unicode>r-von Mises", 3.7e-24,
-     292.153920099185, "Anderson-Darling", 9.92804012141519e-51,
-     0.34058561017033, "Shapiro-Wilk"))
+  snapshotTableNode <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_mleFitAssessment"]][["collection"]][["mleContainer_mleFitAssessment_fitStatisticsTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "mle-fit-assessment-fit-statistics")
 
   plotName <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_mleFitAssessment"]][["collection"]][["mleContainer_mleFitAssessment_ppplot"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]

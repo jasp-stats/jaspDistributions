@@ -1,0 +1,48 @@
+{
+  "casesAcrossColumns": false,
+  "citation": [
+    "JASP Team (2020). JASP (Version 0.12) [Computer software]."
+  ],
+  "data": [
+    {
+      "freq": 6,
+      "level": "0",
+      "rel.freq": 0.6
+    },
+    {
+      "freq": 4,
+      "level": "1",
+      "rel.freq": 0.4
+    },
+    {
+      "freq": 10,
+      "level": "Total",
+      "rel.freq": "."
+    }
+  ],
+  "footnotes": [],
+  "name": "dataContainer_summary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "level",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "freq",
+        "title": "n",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rel.freq",
+        "title": "Rel. Frequency",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Descriptives"
+}

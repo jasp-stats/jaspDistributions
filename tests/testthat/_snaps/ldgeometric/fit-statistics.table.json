@@ -1,0 +1,39 @@
+{
+  "casesAcrossColumns": false,
+  "citation": [
+    "Julian Faraway, George Marsaglia, John Marsaglia and Adrian Baddeley (2017). goftest: Classical Goodness-of-Fit Tests for Univariate Distributions. R package version 1.1-1. https://CRAN.R-project.org/package=goftest"
+  ],
+  "data": [
+    {
+      "p.value": 0.8323048991072839,
+      "statistic": 1.4679400812229062,
+      "test": "Chi-square"
+    }
+  ],
+  "footnotes": [],
+  "name": "mleContainer_mleFitAssessment_fitStatisticsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "test",
+        "title": "Test",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "statistic",
+        "title": "Statistic",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p.value",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Fit Statistics"
+}
