@@ -31,11 +31,8 @@ results <- jaspTools::runAnalysis("LDlaplace", "Distributions.csv", options)
 
 
 test_that("Descriptives table results match", {
-  table <- results[["results"]][["dataContainer"]][["collection"]][["dataContainer_summary"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(3.81027668071067, -0.0276561372063857, -0.0408948359035214, -3.00804859892048,
-                                      -0.734165789380771, 0.688427954353837, 1000, 1.04478529606443,
-                                      1.09157631487243, "Normal1000(mu=0,sigma=1)"))
+  table <- results[["results"]][["dataContainer"]][["collection"]][["dataContainer_summary"]]
+  jaspTools::expect_snapshot_table(table, "descriptives")
 })
 
 

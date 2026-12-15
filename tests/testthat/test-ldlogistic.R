@@ -31,23 +31,13 @@ results <- jaspTools::runAnalysis("LDlogistic", "Distributions.csv", options)
 
 
 test_that("Descriptives table results match", {
-  table <- results[["results"]][["dataContainer"]][["collection"]][["dataContainer_summary"]][["data"]]
-  expect_equal_tables(
-    table,
-    list(2.40161776050478, 0.130415109675896, 0.113909160788544, -2.2146998871775,
-         -0.494242549079378, 0.70433710614055, 100, 0.914574713318793,
-         0.836446906242152, "Normal100(mu=0,sigma=1)")
-    )
+  table <- results[["results"]][["dataContainer"]][["collection"]][["dataContainer_summary"]]
+  jaspTools::expect_snapshot_table(table, "descriptives")
 })
 
 test_that("Estimated Parameters table results match", {
-  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_estParametersTable"]][["data"]]
-  expect_equal_tables(
-    table,
-    list(0.136816486578387, -0.0405989196665613, "<unicode>", 0.0905197277319271,
-         0.314231892823336, 0.518627612506237, 0.434228740538594, "<unicode>",
-         0.0430614402271524, 0.60302648447388)
-    )
+  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_estParametersTable"]]
+  jaspTools::expect_snapshot_table(table, "estimated-parameters")
 })
 
 test_that("Empirical vs. Theoretical CDF plot matches", {
@@ -63,14 +53,8 @@ test_that("Histogram vs. Theoretical PDF plot matches", {
 })
 
 test_that("Fit Statistics table results match", {
-  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_mleFitAssessment"]][["collection"]][["mleContainer_mleFitAssessment_fitStatisticsTable"]][["data"]]
-  expect_equal_tables(
-    table,
-    list(0.991660820748592, 0.0434337377708869, "Kolmogorov-Smirnov", 0,
-         0, 0, 0.348333010701197, 0.482857734397679, "Cram<unicode>r-von Mises",
-         0, 0, 0, 0.614228328143297, 2.01938554735063, "Anderson-Darling"
-    )
-    )
+  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_mleFitAssessment"]][["collection"]][["mleContainer_mleFitAssessment_fitStatisticsTable"]]
+  jaspTools::expect_snapshot_table(table, "fit-statistics")
 })
 
 test_that("P-P plot matches", {

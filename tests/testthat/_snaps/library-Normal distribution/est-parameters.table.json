@@ -1,0 +1,59 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "estimate": -0.26072402027241043,
+      "lower": -0.2803285001910736,
+      "parName": "μ",
+      "se": 0.009990350969468688,
+      "upper": -0.24111954035374727
+    },
+    {
+      "estimate": 0.09980711249316392,
+      "lower": 0.09169342976364497,
+      "parName": "σ²",
+      "se": 0.004463509763453661,
+      "upper": 0.10928172932988346
+    }
+  ],
+  "footnotes": [],
+  "name": "mleContainer_estParametersTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "parName",
+        "title": "Parameter",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Estimated Parameters"
+}

@@ -1,0 +1,41 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "central": 1.0417995192799498,
+      "moment": 1,
+      "raw": 1.0417995192799498
+    },
+    {
+      "central": 1.0507352245253954,
+      "moment": 2,
+      "raw": 2.13608146289733
+    }
+  ],
+  "footnotes": [],
+  "name": "dataContainer_moments",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "moment",
+        "title": "Moment",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "raw",
+        "title": "Raw",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "central",
+        "title": "Central",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Observed Moments"
+}

@@ -48,27 +48,24 @@ test_that("Histogram plot matches", {
 })
 
 test_that("Observed Moments table results match", {
-  table <- results[["results"]][["dataContainer"]][["collection"]][["dataContainer_moments"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                      list(1.67051432111236, 1, 1.67051432111236, 5.09245987979049, 2, 7.88307797683197
-                      ))
+  table <- results[["results"]][["dataContainer"]][["collection"]][["dataContainer_moments"]]
+  jaspTools::expect_snapshot_table(table, "observed-moments")
 })
 
 test_that("Descriptives table results match", {
-  table <- results[["results"]][["dataContainer"]][["collection"]][["dataContainer_summary"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                      list(33.6508909853388, 1.67051432111236, 1.01878902269919, 0.014610127951185,
-                           0.533763088779671, 1.90650607669046, 1000, 2.25777710087327,
-                           5.09755743722772, "F1000(df1=5,df2=5,ncp=0)"))
+  table <- results[["results"]][["dataContainer"]][["collection"]][["dataContainer_summary"]]
+  jaspTools::expect_snapshot_table(table, "descriptives")
 })
 
 test_that("Estimated Parameters table results match", {
-  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_estParametersTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                      list(5.43367102099383, 4.31732574348814, "df 1", 0.569574383157694,
-                           6.55001629849953, 4.90464837342639, 3.98863373749554, "df 2",
-                           0.467362993991856, 5.82066300935723, 0.0336173756256012, -0.461124178873562,
-                           "ncp", 0.252423798805295, 0.528358930124764))
+  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_estParametersTable"]]
+  expectWaldIntervals(table, options[["ciIntervalInterval"]])
+  jaspTools::expect_snapshot_table(
+    table, "estimated-parameters",
+    columns = list(lower = list(rtol = 2.1e-8, atol = 1.7e-8),
+                   se = list(rtol = 3.1e-8),
+                   upper = list(rtol = 1.4e-8, atol = 1.7e-8))
+  )
 })
 
 test_that("Empirical vs. Theoretical CDF plot matches", {
@@ -84,12 +81,8 @@ test_that("Histogram vs. Theoretical PDF plot matches", {
 })
 
 test_that("Fit Statistics table results match", {
-  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_mleFitAssessment"]][["collection"]][["mleContainer_mleFitAssessment_fitStatisticsTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.996070666453852, 0.0129551754522244, "Kolmogorov-Smirnov", 0,
-                                      0, 0, 0.262050372895298, 0.744259540004684, "Cram<unicode>r-von Mises",
-                                      0, 0, 0, 0.0638976684516602, 5.32252063521745, "Anderson-Darling"
-                                 ))
+  table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_mleFitAssessment"]][["collection"]][["mleContainer_mleFitAssessment_fitStatisticsTable"]]
+  jaspTools::expect_snapshot_table(table, "fit-statistics")
 })
 
 test_that("P-P plot matches", {

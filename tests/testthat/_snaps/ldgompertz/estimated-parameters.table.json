@@ -1,0 +1,71 @@
+{
+  "casesAcrossColumns": false,
+  "citation": [
+    "John Fox and Sanford Weisberg (2011). An R Companion to Applied Regression, Second Edition. Thousand Oaks CA: Sage. URL: http://socserv.socsci.mcmaster.ca/jfox/Books/Companion.",
+    "Marie Laure Delignette-Muller, Christophe Dutang (2015). fitdistrplus: An R Package for Fitting Distributions. Journal of Statistical Software, 64(4), 1-34. URL: http://www.jstatsoft.org/v64/i04/."
+  ],
+  "data": [
+    {
+      "estimate": 0.5171330679607412,
+      "lower": 0.16906546817847606,
+      "parName": "η",
+      "se": 0.17758877332837647,
+      "upper": 0.8652006677430064
+    },
+    {
+      "estimate": 1.5041423485196506,
+      "lower": 0.996277484933928,
+      "parName": "b",
+      "se": 0.25911948770063936,
+      "upper": 2.012007212105373
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Standard errors and confidence intervals were calculated using the delta method."
+    }
+  ],
+  "name": "mleContainer_estParametersTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "parName",
+        "title": "Parameter",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Estimated Parameters"
+}
