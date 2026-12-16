@@ -6,7 +6,7 @@ context("Library: Normal distribution")
 test_that("LDgaussianunivariate results match", {
 
   # Run the R syntax of analysis 1 of the JASP example file on the data of the file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Normal distribution.jasp")
+  jaspFile <- jaspTools::examplePath("Normal distribution.jasp", source = "library")
   set.seed(1)
   results <- jaspTools::runAnalysisSyntax(jaspFile = jaspFile, jaspDistributions::LDgaussianunivariate(
           data = NULL,
