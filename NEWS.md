@@ -15,6 +15,31 @@
 ---
 
 # jaspDistributions (development version)
+## Changed
+* Upgrade `DistributionS7` to 0.1.6
+    * Better plotting, added MSE, some correctness fixes
+* Continuous distributions now share a single analysis menu. 
+    * new distributions: SHASH, shifted distributions (3-parameter Weibull, ...), ...
+    * distribution tables
+    * additional estimators (MSE)
+    * bootstrap confidence intervals
+    * more distributions can use known analytic formulas for point estimates and CIs
+    * better care taken when estimating parameters via optimization
+    * option to hold some parameters fixed while estimating others
+    * better clarity regarding goodness of fit tests, with additional options such as testing a fit on different data than what was used for estimating the parameters, bootstraped p-values
+    * model fit tables (log likelihood, AIC, BIC)
+    * upgraded distribution plots. Generally, the plots should look better now. An arbitrary number of points or intervals can be displayed for the distribution, with an option to customize color scheme of the highlighted regions. 
+
+## Removed
+* The following features of the former per-distribution analyses are not part of the new continuous distribution menu:
+    * explanatory text, and the display of the parameters, support, and moments of the distribution
+    * table of the observed moments
+    * histogram and empirical cumulative distribution plot of the data alone (without the distribution)
+    * selection of the individual goodness-of-fit tests
+    * the descriptives table now shows n, mean, standard deviation, minimum, and maximum, and is off by default
+* The R functions of the former per-distribution analyses of continuous distributions (e.g., `LDgamma()`, `LDweibull()`) are removed; use `ContinuousDistribution()` instead.
+
+# jaspDistributions (0.97.3)
 ## Added
 * SHASH distribution added to compare distributions menu.
 
@@ -23,7 +48,7 @@
 * Compare distributions: Student T distribution had missing parameters location and scale, and could not be initialized. This is now fixed.
 * Gaussian (univariate) and Learn Statistics normal distribution: the standard errors of the variance and the precision (tau) were too small by a factor of sqrt(n) because the square root was missing in the asymptotic standard error (sigma^2 * sqrt(2 / n) and sqrt(2 / n) / sigma^2). The standard errors of mu, sigma and kappa were correct.
 ## Changed
-* Upgrade `DistributionsS7` to 0.1.4
+* Upgrade `DistributionS7` to 0.1.4
     * This update provides a new distribution (SHASH)
 * Upgraded `DistributionS7` to 0.1.3
     * This update fixes bootstrapping goodness of fit tests, and makes them a little bit more robust
