@@ -782,10 +782,16 @@
   return()
 }
 
+.ldFunctionCurveData <- function(fun, args, xlim, n = 101){
+  x <- seq(xlim[1], xlim[2], length.out = n)
+  data.frame(x = x, y = do.call(fun, c(list(x), as.list(args))))
+}
+
 .ldFillEstPDFPlot <- function(pdfplot, estParameters, options, variable){
   p <- ggplot2::ggplot(data = data.frame(variable = variable), ggplot2::aes(x = variable)) +
     ggplot2::geom_histogram(ggplot2::aes(y = ..density..), fill = "grey", col = "black") +
-    ggplot2::stat_function(fun = options[['pdfFun']], args = as.list(estParameters), size = 1.5) +
+    ggplot2::geom_line(data = .ldFunctionCurveData(options[['pdfFun']], estParameters, range(variable)),
+                       mapping = ggplot2::aes(x = x, y = y), size = 1.5, inherit.aes = FALSE) +
     ggplot2::geom_rug() +
     ggplot2::scale_x_continuous(limits = range(variable),
                                 breaks = pretty(range(variable))) +
@@ -847,8 +853,14 @@
     df[["lower"]] <- qbeta(  alpha/2, i, n-i+1)
     df[["upper"]] <- qbeta(1-alpha/2, i, n-i+1)
 
-    ciLayer <- ggplot2::geom_ribbon(
-      mapping = ggplot2::aes(y = sample, xmin = lower, xmax = upper),
+    ciDf <- data.frame(
+      x = c(df[["lower"]], rev(df[["upper"]])),
+      y = c(df[["sample"]], rev(df[["sample"]]))
+    )
+    ciLayer <- ggplot2::geom_polygon(
+      data = ciDf,
+      mapping = ggplot2::aes(x = x, y = y),
+      inherit.aes = FALSE,
       fill = "steelblue", color = "black", alpha = 0.5
     )
   } else {
@@ -874,10 +886,11 @@
   p <- ggplot2::ggplot(data = data.frame(variable = variable), ggplot2::aes(x = variable)) +
     ggplot2::stat_ecdf(geom = "step") +
     ggplot2::geom_rug() +
-    ggplot2::stat_function(fun = options[['cdfFun']], args = as.list(estParameters), size = 1.5) +
+    ggplot2::geom_line(data = .ldFunctionCurveData(options[['cdfFun']], estParameters, range(variable)),
+                       mapping = ggplot2::aes(x = x, y = y), size = 1.5, inherit.aes = FALSE) +
     ggplot2::scale_x_continuous(limits = range(variable), breaks = pretty(range(variable))) +
     ggplot2::scale_y_continuous(limits = 0:1) +
-    ggplot2::ylab(substitute(p~(X <= x), list(p = gettext("Probability")))) +
+    ggplot2::ylab(paste0(gettext("Probability"), " (X \u2264 x)")) +
     ggplot2::xlab(options[['variable']])
 
   p <- jaspGraphs::themeJasp(p)
@@ -998,7 +1011,8 @@
 .ldFillPlotPDF <- function(pdfPlot, options){
   # basic density curve
   plot <- ggplot2::ggplot(data = data.frame(x = options[['range_x']]), ggplot2::aes(x = x)) +
-    ggplot2::stat_function(fun = options[['pdfFun']], n = 101, args = options[['pars']], size = 1.25)
+    ggplot2::geom_line(data = .ldFunctionCurveData(options[['pdfFun']], options[['pars']], options[['range_x']], n = 101),
+                       mapping = ggplot2::aes(x = x, y = y), size = 1.25, inherit.aes = FALSE)
   # highlight probability
   if(options$highlightProbability){
     # determine plotting region
@@ -1044,9 +1058,10 @@
         y <- y/3
     }
 
+    areaXlim <- pmax(options[['range_x']][1], pmin(options[['range_x']][2], args[['q']]))
     plot <- plot +
-      ggplot2::stat_function(fun = options[['pdfFun']], n = 101, args = options[['pars']], geom = "area",
-                             xlim = args[['q']], fill = "steelblue") +
+      ggplot2::geom_area(data = .ldFunctionCurveData(options[['pdfFun']], options[['pars']], areaXlim, n = 101),
+                         mapping = ggplot2::aes(x = x, y = y), fill = "steelblue", inherit.aes = FALSE) +
       ggplot2::geom_text(data = data.frame(x = x, y = y, label = cdfValueRound),
                          mapping = ggplot2::aes(x = x, y = y, label = label), size = 8, parse = TRUE)
   }
@@ -1133,7 +1148,8 @@
 
 .ldFillPlotCDF <- function(cdfPlot, options){
   plot <- ggplot2::ggplot(data = data.frame(x = options[['range_x']]), ggplot2::aes(x = x)) +
-    ggplot2::stat_function(fun = options[['cdfFun']], n = 101, args = options[['pars']], size = 1.25)
+    ggplot2::geom_line(data = .ldFunctionCurveData(options[['cdfFun']], options[['pars']], options[['range_x']], n = 101),
+                       mapping = ggplot2::aes(x = x, y = y), size = 1.25, inherit.aes = FALSE)
 
 
   args <- options[['pars']]
@@ -1184,7 +1200,7 @@
 
 
   plot <- plot +
-    ggplot2::ylab(substitute(p~(X <= x), list(p = gettext("Probability")))) +
+    ggplot2::ylab(paste0(gettext("Probability"), " (X \u2264 x)")) +
     ggplot2::scale_x_continuous(limits = options[['range_x']],
                                 breaks = jaspGraphs::getPrettyAxisBreaks(options[['range_x']])) +
     ggplot2::scale_y_continuous(limits = c(0, 1))
@@ -1240,8 +1256,9 @@
   args[['q']] <- NULL
 
   plot <- ggplot2::ggplot(data = data.frame(x = prange), ggplot2::aes(x = x)) +
-    ggplot2::stat_function(fun = options[['qFun']], n = 151, args = args, size = 1.25)  +
-    ggplot2::ylab("x") + ggplot2::xlab(substitute(p~(X <= x), list(p = gettext("Probability")))) +
+    ggplot2::geom_line(data = .ldFunctionCurveData(options[['qFun']], args, prange, n = 151),
+                       mapping = ggplot2::aes(x = x, y = y), size = 1.25, inherit.aes = FALSE) +
+    ggplot2::ylab("x") + ggplot2::xlab(paste0(gettext("Probability"), " (X \u2264 x)")) +
     ggplot2::scale_x_continuous(limits = 0:1) +
     ggplot2::scale_y_continuous(limits = options[['range_x']],
                                 breaks = jaspGraphs::getPrettyAxisBreaks(options[['range_x']]))
@@ -1376,7 +1393,7 @@
   # display only pretty integers
   breaks <- breaks[breaks %% 1 == 0]
   plot <- plot +
-    ggplot2::ylab(substitute(p~(X == x), list(p = gettext("Probability")))) +
+    ggplot2::ylab(paste0(gettext("Probability"), " (X = x)")) +
     ggplot2::scale_x_continuous(limits = xlim,
                                 breaks = breaks,
                                 labels = breaks,
@@ -1507,7 +1524,7 @@
   # display only pretty integers
   breaks <- breaks[breaks %% 1 == 0]
   plot <- plot +
-    ggplot2::ylab(substitute(p~(X <= x), list(p = gettext("Probability")))) +
+    ggplot2::ylab(paste0(gettext("Probability"), " (X \u2264 x)")) +
     ggplot2::scale_x_continuous(limits = xlim,
                                 breaks = breaks,
                                 labels = breaks,
@@ -1611,7 +1628,7 @@
     ggplot2::geom_rug() +
     ggplot2::scale_x_continuous(limits = range(variable)*1.1) +
     ggplot2::xlab(options$variable) +
-    ggplot2::ylab(substitute(f~(v <= x), list(f = gettext("Freq"), v = decodeColNames(options[['variable']]))))
+    ggplot2::ylab(paste0(gettext("Freq"), " (", decodeColNames(options[['variable']]), " \u2264 x)"))
 
   p <- jaspGraphs::themeJasp(p)
   plot[['plotObject']] <- p
