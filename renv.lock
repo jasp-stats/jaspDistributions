@@ -895,34 +895,30 @@
     },
     "jaspBase": {
       "Package": "jaspBase",
-      "Version": "0.20.7",
+      "Version": "0.20.9",
       "Source": "GitHub",
       "RemoteType": "github",
       "RemoteHost": "api.github.com",
       "RemoteUsername": "jasp-stats",
       "RemoteRepo": "jaspBase",
-      "RemoteRef": "master",
-      "RemoteSha": "5038e4178a6affbacd95f4bef13a5c13a6bcea56",
+      "RemoteRef": "5892ee6c4add9f3094dc8d2f7f4f4f6d21efabd9",
+      "RemoteSha": "5892ee6c4add9f3094dc8d2f7f4f4f6d21efabd9",
       "Remotes": "jasp-stats/jaspGraphs",
       "Requirements": [
-        "R6",
-        "Rcpp",
         "cli",
         "codetools",
-        "compiler",
         "ggplot2",
-        "grDevices",
-        "grid",
         "gridExtra",
         "gridGraphics",
         "jaspGraphs",
         "jsonlite",
         "lifecycle",
-        "methods",
         "officer",
         "pkgbuild",
         "plyr",
         "ragg",
+        "R6",
+        "Rcpp",
         "rvg",
         "svglite",
         "systemfonts",
@@ -937,10 +933,9 @@
       "RemoteHost": "api.github.com",
       "RemoteUsername": "jasp-stats",
       "RemoteRepo": "jaspGraphs",
-      "RemoteRef": "master",
-      "RemoteSha": "acb012951f6faffe7aed0cabd2b29647db4879fc",
+      "RemoteRef": "dbfed0bee84337a700a10f2fb3277db4722715af",
+      "RemoteSha": "dbfed0bee84337a700a10f2fb3277db4722715af",
       "Requirements": [
-        "R6",
         "cli",
         "ggplot2",
         "gridExtra",
@@ -949,6 +944,7 @@
         "jsonlite",
         "lifecycle",
         "plotly",
+        "R6",
         "rlang",
         "scales"
       ]
@@ -1579,13 +1575,12 @@
     },
     "renv": {
       "Package": "renv",
-      "Version": "1.0.7",
+      "Version": "1.3.1",
       "Source": "Repository",
       "Repository": "CRAN",
       "Requirements": [
         "utils"
-      ],
-      "Hash": "397b7b2a265bc5a7a06852524dabae20"
+      ]
     },
     "rlang": {
       "Package": "rlang",
