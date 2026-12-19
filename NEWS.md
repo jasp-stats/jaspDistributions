@@ -19,6 +19,9 @@
 * SHASH distribution added to compare distributions menu.
 
 ## Fixes
+* Interactive plot rendering (plotly / R >= 4.2): replace `substitute()` plotmath axis labels with plain Unicode strings (`≤`) to avoid `robust_nchar(axisTitleText)` length > 1 errors and JSON serialization failures.
+* Interactive plot rendering (plotly): pre-evaluate `stat_function` curves as `geom_line` / `geom_area` layers so `plotly:::to_basic.GeomFunction` does not drop `args` (fixing the missing `size` error on Binomial `estCDF` and wrong default-parameter curves on continuous distributions).
+* Interactive plot rendering (plotly): replace horizontal `geom_ribbon` in the P-P plot confidence band with `geom_polygon` to avoid row-mismatch errors in `plotly:::ribbon_dat`.
 * Shapiro-Wilk and Shapiro-Francia tests crashed the analysis for the Normal distribution when sample sizes were larger than 5000. Now they return an empty value with an info footnote.
 * Compare distributions: Student T distribution had missing parameters location and scale, and could not be initialized. This is now fixed.
 * Gaussian (univariate) and Learn Statistics normal distribution: the standard errors of the variance and the precision (tau) were too small by a factor of sqrt(n) because the square root was missing in the asymptotic standard error (sigma^2 * sqrt(2 / n) and sqrt(2 / n) / sigma^2). The standard errors of mu, sigma and kappa were correct.
