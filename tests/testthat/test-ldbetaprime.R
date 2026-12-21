@@ -60,7 +60,9 @@ test_that("Descriptives table results match", {
 
 test_that("Estimated Parameters table results match", {
   table <- results[["results"]][["mleContainer"]][["collection"]][["mleContainer_estParametersTable"]]
-  jaspTools::expect_snapshot_table(table, "estimated-parameters")
+  # Coverage runs can differ in the last digits of the standard errors.
+  jaspTools::expect_snapshot_table(table, "estimated-parameters",
+                                   columns = list(se = list(rtol = 2e-8)))
 })
 
 test_that("Empirical vs. Theoretical CDF plot matches", {
