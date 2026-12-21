@@ -2,248 +2,256 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspDistributions 0.95.0\n"
 "POT-Creation-Date: 2026-10-10 03:06\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-22 18:51+0000\n"
+"Last-Translator: Rauno Salupere <rauno.salupere@gmail.com>\n"
+"Language-Team: Estonian <https://hosted.weblate.org/projects/jasp/"
+"jaspdistributions-r/et/>\n"
 "Language: et\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid ""
 "Could not write to column '%s', probably because it wasn't created by this "
 "analysis"
 msgstr ""
+"Veergu '%s' ei õnnestunud kirjutada, tõenäoliselt seetõttu, et seda ei "
+"loonud see analüüs"
 
 msgid ""
 "The following problem(s) occurred while running the analysis:"
 "<ul><li>Variable has to be discrete (i.e., integer)</li></ul>"
 msgstr ""
+"Analüüsi käivitamisel ilmnes järgmine probleem (või probleemid):<ul><li>"
+"Tunnus peab olema diskreetne (st täisarvuline)</li></ul>"
 
 msgid "<ul><li>Variable has to be discrete (i.e., integer)</li></ul>"
-msgstr ""
+msgstr "<ul><li>Tunnus peab olema diskreetne (st täisarvuline)</li></ul>"
 
 msgid "Overview - %s"
-msgstr ""
+msgstr "Ülevaade – %s"
 
 msgid "Descriptives"
-msgstr ""
+msgstr "Kirjeldav statistika"
 
 msgid "Variable"
-msgstr ""
+msgstr "Tunnus"
 
 msgid "n"
-msgstr ""
+msgstr "n"
 
 msgid "Mean"
-msgstr ""
+msgstr "Keskmine"
 
 msgid "Variance"
-msgstr ""
+msgstr "Dispersioon"
 
 msgid "Std. deviation"
-msgstr ""
+msgstr "Standardhälve"
 
 msgid "Minimum"
-msgstr ""
+msgstr "Miinimum"
 
 msgid "25%% Quantile"
-msgstr ""
+msgstr "25%% kvantiil"
 
 msgid "Median"
-msgstr ""
+msgstr "Mediaan"
 
 msgid "75%% Quantile"
-msgstr ""
+msgstr "75%% kvantiil"
 
 msgid "Maximum"
-msgstr ""
+msgstr "Maksimum"
 
 msgid "Rel. Frequency"
-msgstr ""
+msgstr "Suht. sagedus"
 
 msgid "Total"
-msgstr ""
+msgstr "Kokku"
 
 msgid "Observed Moments"
-msgstr ""
+msgstr "Vaadeldud momendid"
 
 msgid "Moment"
-msgstr ""
+msgstr "Moment"
 
 msgid "Raw"
-msgstr ""
+msgstr "Toores"
 
 msgid "Central"
-msgstr ""
+msgstr "Tsentraalne"
 
 msgid "Estimated Parameters"
-msgstr ""
+msgstr "Hinnatud parameetrid"
 
 msgid "Parameter"
-msgstr ""
+msgstr "Parameeter"
 
 msgid "Estimate"
-msgstr ""
+msgstr "Hinnang"
 
 msgid "SE"
-msgstr ""
+msgstr "SE"
 
 msgid "Standard errors are unavailable with this method"
-msgstr ""
+msgstr "Selle meetodiga pole standardvead saadaval"
 
 msgid "Lower"
-msgstr ""
+msgstr "Alumine"
 
 msgid "%s%% CI"
-msgstr ""
+msgstr "%s%% CI"
 
 msgid "Upper"
-msgstr ""
+msgstr "Ülemine"
 
 msgid "Confidence intervals are unavailable with this method."
-msgstr ""
+msgstr "Selle meetodiga pole usaldusvahemikud saadaval."
 
 msgid "Confidence intervals were calculated using the delta method."
-msgstr ""
+msgstr "Usaldusvahemikud arvutati delta-meetodiga."
 
 msgid "Standard errors were calculated using the delta method."
-msgstr ""
+msgstr "Standardvead arvutati delta-meetodiga."
 
 msgid ""
 "Standard errors and confidence intervals were calculated using the delta "
 "method."
-msgstr ""
+msgstr "Standardvead ja usaldusvahemikud arvutati delta-meetodiga."
 
 msgid "Maximum likelihood"
-msgstr ""
+msgstr "Suurima tõepära meetod"
 
 msgid "Fit Assessment"
-msgstr ""
+msgstr "Sobivuse hindamine"
 
 msgid "Fit Statistics"
-msgstr ""
+msgstr "Sobivusstatistikud"
 
 msgid "Test"
-msgstr ""
+msgstr "Test"
 
 msgid "Statistic"
-msgstr ""
+msgstr "Statistik"
 
 msgid "p"
-msgstr ""
+msgstr "p"
 
 msgid "Kolmogorov-Smirnov"
-msgstr ""
+msgstr "Kolmogorov-Smirnov"
 
 msgid "Cramér-von Mises"
-msgstr ""
+msgstr "Cramér-von Mises"
 
 msgid "Anderson-Darling"
-msgstr ""
+msgstr "Anderson-Darling"
 
 msgid "Lilliefors"
-msgstr ""
+msgstr "Lilliefors"
 
 msgid "Shapiro-Wilk"
-msgstr ""
+msgstr "Shapiro-Wilk"
 
 msgid "Shapiro-Francia"
-msgstr ""
+msgstr "Shapiro-Francia"
 
 msgid "Chi-square"
-msgstr ""
+msgstr "Hii-ruut"
 
 msgid ""
 "Using Brown (1980) approximation which tends to be innacurate for small "
 "sample sizes."
 msgstr ""
+"Kasutatakse Browni (1980) lähendit, mis kipub väikeste valimi mahtude korral "
+"olema ebatäpne."
 
 msgid ""
 "Test not computed: the variable has more than 5000 observations (n = %i)."
-msgstr ""
+msgstr "Testi ei arvutatud: tunnusel on üle 5000 vaatluse (n = %i)."
 
 msgid "Test not computed: the variable has too few observations (n = %i)."
-msgstr ""
+msgstr "Testi ei arvutatud: tunnusel on liiga vähe vaatlusi (n = %i)."
 
 msgid "Histogram vs. Theoretical PDF"
-msgstr ""
+msgstr "Histogramm vs teoreetiline tihedusfunktsioon"
 
 msgid "Histogram vs. Theoretical PMF"
-msgstr ""
+msgstr "Histogramm vs teoreetiline tõenäosusfunktsioon"
 
 msgid "Q-Q plot"
-msgstr ""
+msgstr "Q-Q graafik"
 
 msgid "Empirical vs. Theoretical CDF"
-msgstr ""
+msgstr "Empiiriline vs teoreetiline jaotusfunktsioon"
 
 msgid "P-P plot"
-msgstr ""
+msgstr "P-P graafik"
 
 msgid "Sample"
-msgstr ""
+msgstr "Valim"
 
 msgid "Theoretical"
-msgstr ""
+msgstr "Teoreetiline"
 
 msgid "Density"
-msgstr ""
+msgstr "Tihedus"
 
 msgid "Probability Mass"
-msgstr ""
+msgstr "Tõenäosus"
 
 msgid "Probability"
-msgstr ""
+msgstr "Tõenäosus"
 
 msgid "Probability Density Function"
-msgstr ""
+msgstr "Tihedusfunktsioon"
 
 msgid "Probability Mass Function"
-msgstr ""
+msgstr "Tõenäosusfunktsioon"
 
 msgid "Cumulative Distribution Function"
-msgstr ""
+msgstr "Jaotusfunktsioon"
 
 msgid "Quantile Function"
-msgstr ""
+msgstr "Kvantiilfunktsioon"
 
 msgid "Formula"
-msgstr ""
+msgstr "Valem"
 
 msgid "Density Plot"
-msgstr ""
+msgstr "Tihedusgraafik"
 
 msgid "Cumulative Probability Plot"
-msgstr ""
+msgstr "Kumulatiivse tõenäosuse graafik"
 
 msgid "Slope"
-msgstr ""
+msgstr "Tõus"
 
 msgid "Quantile Plot"
-msgstr ""
+msgstr "Kvantiilgraafik"
 
 msgid "Probability Mass Plot"
-msgstr ""
+msgstr "Tõenäosusfunktsiooni graafik"
 
 msgid "Histogram"
-msgstr ""
+msgstr "Histogramm"
 
 msgid "Bar plot"
-msgstr ""
+msgstr "Tulpdiagramm"
 
 msgid "Rel. Freq (%s in bin)"
-msgstr ""
+msgstr "Suht. sagedus (%s klassis)"
 
 msgid "Empirical Cumulative Distribution"
-msgstr ""
+msgstr "Empiiriline jaotusfunktsioon"
 
 msgid "Freq"
-msgstr ""
+msgstr "Sagedus"
 
 msgid "Parameters, Support, and Moments"
-msgstr ""
+msgstr "Parameetrid, kandja ja momendid"
 
 msgid ""
 "<b>Parameters</b>\n"
@@ -256,6 +264,15 @@ msgid ""
 "      E(X) = %3$s\n"
 "      Var(X) = %4$s"
 msgstr ""
+"<b>Parameetrid</b>\n"
+"      %1$s\n"
+"\n"
+"      <b>Kandja</b>\n"
+"      %2$s\n"
+"\n"
+"      <b>Momendid</b>\n"
+"      E(X) = %3$s\n"
+"      Var(X) = %4$s"
 
 msgid ""
 "<b>Parameters</b>\n"
@@ -267,6 +284,14 @@ msgid ""
 "      <b>Moments</b>\n"
 "      not available"
 msgstr ""
+"<b>Parameetrid</b>\n"
+"      %1$s\n"
+"\n"
+"      <b>Kandja</b>\n"
+"      %2$s\n"
+"\n"
+"      <b>Momendid</b>\n"
+"      pole saadaval"
 
 msgid ""
 "The probability density function (PDF), usually denoted as f(x), is a "
@@ -281,6 +306,16 @@ msgid ""
 "    The <i>y</i>-axis displays the value of the density function for a "
 "particular value of the random variable (displayed on the <i>x</i>-axis)."
 msgstr ""
+"Tihedusfunktsioon (PDF), mida tavaliselt tähistatakse f(x), on juhusliku "
+"suuruse X funktsioon.\n"
+"    Väärtus f(x) näitab suhtelist tõepära, et juhusliku suuruse X "
+"realisatsioon on võrdne väärtusega x.\n"
+"    Formaalsemalt on tihedusfunktsioon defineeritud jaotusfunktsiooni (CDF) "
+"tuletisena.\n"
+"\n"
+"    Tihedusgraafik kuvab juhusliku suuruse tihedusfunktsiooni.\n"
+"    <i>y</i>-telg näitab tihedusfunktsiooni väärtust juhusliku suuruse "
+"konkreetsel väärtusel (mis on näidatud <i>x</i>-teljel)."
 
 msgid ""
 "The probability mass function (PMF), usually denoted as f(x), is a function "
@@ -294,6 +329,15 @@ msgid ""
 "for a particular value of the random variable (displayed on the <i>x</i>-"
 "axis)."
 msgstr ""
+"Tõenäosusfunktsioon (PMF), mida tavaliselt tähistatakse f(x), on juhusliku "
+"suuruse X funktsioon.\n"
+"    Väärtus f(x) näitab tõenäosust, et juhusliku suuruse X realisatsioon on "
+"võrdne väärtusega x.\n"
+"\n"
+"    Tõenäosusfunktsiooni graafik kuvab juhusliku suuruse "
+"tõenäosusfunktsiooni.\n"
+"    <i>y</i>-telg näitab tõenäosusfunktsiooni väärtust juhusliku suuruse "
+"konkreetsel väärtusel (mis on näidatud <i>x</i>-teljel)."
 
 msgid ""
 "The cumulative distribution function (CDF), usually denoted as F(x), is a "
@@ -307,6 +351,15 @@ msgid ""
 "function for a particular value of the random variable (displayed on the "
 "<i>x</i>-axis)."
 msgstr ""
+"Jaotusfunktsioon (CDF), mida tavaliselt tähistatakse F(x), on juhusliku "
+"suuruse X funktsioon.\n"
+"    Väärtus F(x) näitab tõenäosust, et juhusliku suuruse X realisatsioon on "
+"väiksem või võrdne väärtusega x.\n"
+"\n"
+"    Kumulatiivse tõenäosuse graafik kuvab juhusliku suuruse "
+"jaotusfunktsiooni.\n"
+"    <i>y</i>-telg näitab jaotusfunktsiooni väärtust juhusliku suuruse "
+"konkreetsel väärtusel (mis on näidatud <i>x</i>-teljel)."
 
 msgid ""
 "The quantile function, usually denoted as Q(p), is the inverse of the "
@@ -320,6 +373,16 @@ msgid ""
 "the random variable is less or equal to that value is equal to p (displayed "
 "on the <i>x</i>-axis)."
 msgstr ""
+"Kvantiilfunktsioon, mida tavaliselt tähistatakse Q(p), on jaotusfunktsiooni "
+"pöördfunktsioon.\n"
+"    Funktsioon annab kvantiili, mille korral tõenäosus, et juhuslik suurus "
+"on sellest väärtusest väiksem või sellega võrdne, on võrdne antud "
+"tõenäosusega p.\n"
+"\n"
+"    Kvantiilgraafik kuvab kvantiilfunktsiooni.\n"
+"    <i>y</i>-telg näitab kvantiili, mille korral tõenäosus, et juhuslik "
+"suurus on sellest väärtusest väiksem või sellega võrdne, on p (mis on "
+"näidatud <i>x</i>-teljel)."
 
 msgid ""
 "<h3> Demonstration of the %1$s </h3>\n"
@@ -343,420 +406,455 @@ msgid ""
 "\n"
 "%7$s"
 msgstr ""
+"<h3> Demonstratsioon: %1$s </h3>\n"
+"See demonstratsioon koosneb neljast osast.\n"
+"Esimeses osas kuvatakse jaotus (%2$s), selle tihedusfunktsioon, "
+"jaotusfunktsioon ja kvantiilfunktsioon.\n"
+"Teises osas saate genereerida andmeid jaotusest (%3$s), arvutada "
+"kirjeldavaid statistikuid ja kuvada kirjeldavaid graafikuid.\n"
+"Kolmandas osas saate hinnata jaotuse (%4$s) parameetreid.\n"
+"Neljandas osas saate kontrollida jaotuse (%5$s) sobivust andmetega.\n"
+"\n"
+"<b>Viited</b>\n"
+"\n"
+"Blitzstein, J. K., & Hwang, J. (2014). <i>Introduction to probability.</i> "
+"Chapman and Hall/CRC.\n"
+"\n"
+"Leemis, L. M., & Pasupathy, R. (2019). The ties that bind. <i>Significance, "
+"16</i>(4), 8–9.\n"
+"\n"
+"Seoste kohta teiste jaotustega vt %6$s.\n"
+"\n"
+"%7$s"
 
 msgid ""
 "Estimation failed: Optimization did not converge. <ul><li>Try adjusting "
 "parameter values, check outliers or feasibility of the distribution fitting "
 "the data.</li></ul>"
 msgstr ""
+"Hindamine ebaõnnestus: optimeerimine ei koondunud. <ul><li>Proovige "
+"parameetrite väärtusi muuta, kontrollige erindeid või seda, kas jaotust on "
+"võimalik andmetele sobitada.</li></ul>"
 
 msgid ""
 "Estimation failed: Hessian matrix is not numerically computable. "
 "<ul><li>Check outliers or feasibility of the distribution fitting the data.</"
 "li></ul>"
 msgstr ""
+"Hindamine ebaõnnestus: Hesse maatriksit ei saa numbriliselt arvutada. <ul>"
+"<li>Kontrollige erindeid või seda, kas jaotust on võimalik andmetele "
+"sobitada.</li></ul>"
 
 msgid ""
 "Could not initialize distribution %1$s, with the following error: <br> %2$s"
-msgstr ""
+msgstr "Jaotust %1$s ei õnnestunud lähtestada, viga: <br> %2$s"
 
 msgid ""
 "Could not fit distribution %1$s, with the following error: <br> %2$s. <br> "
 "You can try to change the initial parameter values, or remove the "
 "distribution from the distribution specification"
 msgstr ""
+"Jaotust %1$s ei õnnestunud sobitada, viga: <br> %2$s. <br> Võite proovida "
+"muuta parameetrite algväärtusi või eemaldada jaotuse jaotuste "
+"spetsifikatsioonist"
 
 msgid ""
 "Could not compute information criteria for %1$s, with the following error: "
 "<br> %2$s."
 msgstr ""
+"Jaotuse %1$s informatsioonikriteeriume ei õnnestunud arvutada, viga: <br> "
+"%2$s."
 
 msgid "Distribution comparison table"
-msgstr ""
+msgstr "Jaotuste võrdluse tabel"
 
 msgid "Distribution"
-msgstr ""
+msgstr "Jaotus"
 
 msgid "AIC"
-msgstr ""
+msgstr "AIC"
 
 msgid "Weights"
-msgstr ""
+msgstr "Kaalud"
 
 msgid "BIC"
-msgstr ""
+msgstr "BIC"
 
 msgid "Log. Lik"
-msgstr ""
+msgstr "Log. tõep."
 
 msgid "df"
-msgstr ""
+msgstr "df"
 
 msgid "Distribution comparison table (n=%1$i)"
-msgstr ""
+msgstr "Jaotuste võrdluse tabel (n=%1$i)"
 
 msgid "Parameter estimates"
-msgstr ""
+msgstr "Parameetrite hinnangud"
 
 msgid "Key"
-msgstr ""
+msgstr "Võti"
 
 msgid "Name"
-msgstr ""
+msgstr "Nimi"
 
 msgid "Label"
-msgstr ""
+msgstr "Silt"
 
 msgid "Distribution has no parameters to estimate."
-msgstr ""
+msgstr "Jaotusel pole hinnatavaid parameetreid."
 
 msgid "The following parameters were held constant: %s."
-msgstr ""
+msgstr "Järgmisi parameetreid hoiti konstantsena: %s."
 
 msgid "Goodness of fit"
-msgstr ""
+msgstr "Mudeli sobivus"
 
 msgid "Bootstrapping..."
-msgstr ""
+msgstr "Bootstrap..."
 
 msgid "Could not obtain goodness of fit: <br> %s"
-msgstr ""
+msgstr "Sobivust ei õnnestunud leida: <br> %s"
 
 msgid "Based on %1$i valid parametric bootstrap samples."
-msgstr ""
+msgstr "Põhineb %1$i kehtival parameetrilisel bootstrap-valimil."
 
 msgid "Empirical plots"
-msgstr ""
+msgstr "Empiirilised graafikud"
 
 msgid "Histogram vs. theoretical density"
-msgstr ""
+msgstr "Histogramm vs teoreetiline tihedus"
 
 msgid "Empirical vs. theoretical cumulative probability"
-msgstr ""
+msgstr "Empiiriline vs teoreetiline kumulatiivne tõenäosus"
 
 msgid "Cramér–von Mises"
-msgstr ""
+msgstr "Cramér–von Mises"
 
 msgid "Amoroso distribution"
-msgstr ""
+msgstr "Amoroso jaotus"
 
 msgid "location: a %s"
-msgstr ""
+msgstr "asukoht: a %s"
 
 msgid "scale: %s"
-msgstr ""
+msgstr "skaala: %s"
 
 msgid "shape: %s"
-msgstr ""
+msgstr "kuju: %s"
 
 msgid "The optimization did not converge, try adjusting the parameter values."
-msgstr ""
+msgstr "Optimeerimine ei koondunud, proovige parameetrite väärtusi muuta."
 
 msgid "<i>Warning.</i>"
-msgstr ""
+msgstr "<i>Hoiatus.</i>"
 
 msgid "Scale parameter %s is assumed positive."
-msgstr ""
+msgstr "Eeldatakse, et skaalaparameeter %s on positiivne."
 
 msgid "Scale parameter %s is assumed negative."
-msgstr ""
+msgstr "Eeldatakse, et skaalaparameeter %s on negatiivne."
 
 msgid "Bernoulli distribution"
-msgstr ""
+msgstr "Bernoulli jaotus"
 
 msgid "probability of success: p %1$s %2$s: 0 %3$s p %4$s 1"
-msgstr ""
+msgstr "õnnestumise tõenäosus: p %1$s %2$s: 0 %3$s p %4$s 1"
 
 msgid "x %s {0, 1}"
-msgstr ""
+msgstr "x %s {0, 1}"
 
 msgid "p(1-p)"
-msgstr ""
+msgstr "p(1-p)"
 
 msgid "beta distribution"
-msgstr ""
+msgstr "beetajaotus"
 
 msgid "beta-binomial distribution"
-msgstr ""
+msgstr "beetabinoomjaotus"
 
 msgid "number of trials: %s"
-msgstr ""
+msgstr "katsete arv: %s"
 
 msgid "Parameter n was fixed at value %s."
-msgstr ""
+msgstr "Parameeter n fikseeriti väärtusele %s."
 
 msgid "beta prime distribution"
-msgstr ""
+msgstr "beeta prim-jaotus"
 
 msgid "lower bound: %s"
-msgstr ""
+msgstr "alumine piir: %s"
 
 msgid "upper bound: %s"
-msgstr ""
+msgstr "ülemine piir: %s"
 
 msgid "binomial distribution"
-msgstr ""
+msgstr "binoomjaotus"
 
 msgid "probability of success: %s"
-msgstr ""
+msgstr "õnnestumise tõenäosus: %s"
 
 msgid "Cauchy distribution"
-msgstr ""
+msgstr "Cauchy jaotus"
 
 msgid "location: &mu; %s"
-msgstr ""
+msgstr "asukoht: &mu; %s"
 
 msgid "undefined"
-msgstr ""
+msgstr "määramata"
 
 msgid "%s<sup>2</sup> distribution"
-msgstr ""
+msgstr "%s<sup>2</sup>-jaotus"
 
 msgid "degree of freedom: %s"
-msgstr ""
+msgstr "vabadusastmed: %s"
 
 msgid "non-centrality: %s"
-msgstr ""
+msgstr "mittetsentraalsus: %s"
 
 msgid "exponential distribution"
-msgstr ""
+msgstr "eksponentjaotus"
 
 msgid "rate: %s"
-msgstr ""
+msgstr "määr: %s"
 
 msgid "F-distribution"
-msgstr ""
+msgstr "F-jaotus"
 
 msgid "Fréchet distribution"
-msgstr ""
+msgstr "Fréchet' jaotus"
 
 msgid "location: %s"
-msgstr ""
+msgstr "asukoht: %s"
 
 msgid "see Wikipedia: %s"
-msgstr ""
+msgstr "vt Wikipedia: %s"
 
 msgid "gamma distribution"
-msgstr ""
+msgstr "gammajaotus"
 
 msgid "mean: %s"
-msgstr ""
+msgstr "keskmine: %s"
 
 msgid "inverse gamma distribution"
-msgstr ""
+msgstr "pöördgammajaotus"
 
 msgid "normal distribution"
-msgstr ""
+msgstr "normaaljaotus"
 
 msgid "mean: &mu; %s"
-msgstr ""
+msgstr "keskmine: &mu; %s"
 
 msgid "variance: %s"
-msgstr ""
+msgstr "dispersioon: %s"
 
 msgid "standard deviation: %s"
-msgstr ""
+msgstr "standardhälve: %s"
 
 msgid "precision: %s"
-msgstr ""
+msgstr "täpsus: %s"
 
 msgid "square root of precision: %s"
-msgstr ""
+msgstr "täpsuse ruutjuur: %s"
 
 msgid "&mu;"
-msgstr ""
+msgstr "&mu;"
 
 msgid "Unbiased with Bessel's correction."
-msgstr ""
+msgstr "Nihketa Besseli parandusega."
 
 msgid "geometric distribution"
-msgstr ""
+msgstr "geomeetriline jaotus"
 
 msgid "population size: %s"
-msgstr ""
+msgstr "üldkogumi maht: %s"
 
 msgid "number of success states in the population: %s"
-msgstr ""
+msgstr "õnnestumisolekute arv üldkogumis: %s"
 
 msgid "number of draws from the population: %s"
-msgstr ""
+msgstr "üldkogumist tehtavate väljavõtete arv: %s"
 
 msgid "Gompertz distribution"
-msgstr ""
+msgstr "Gompertzi jaotus"
 
 msgid ""
 "shape: %1$s \n"
 "scale: %2$s"
 msgstr ""
+"kuju: %1$s \n"
+"skaala: %2$s"
 
 msgid "Gumbel distribution"
-msgstr ""
+msgstr "Gumbeli jaotus"
 
 msgid "hypergeometric distribution"
-msgstr ""
+msgstr "hüpergeomeetriline jaotus"
 
 msgid "Laplace distribution"
-msgstr ""
+msgstr "Laplace'i jaotus"
 
 msgid "log-logistic distribution"
-msgstr ""
+msgstr "loglogistiline jaotus"
 
 msgid "log location: &mu; %s"
-msgstr ""
+msgstr "logaritmi asukoht: &mu; %s"
 
 msgid "log scale: %s"
-msgstr ""
+msgstr "logaritmi skaala: %s"
 
 msgid "scale: &alpha; %s"
-msgstr ""
+msgstr "skaala: &alpha; %s"
 
 msgid "logistic distribution"
-msgstr ""
+msgstr "logistiline jaotus"
 
 msgid "(&sigma; &pi;)<sup>2</sup> / 3"
-msgstr ""
+msgstr "(&sigma; &pi;)<sup>2</sup> / 3"
 
 msgid "log-normal distribution"
-msgstr ""
+msgstr "lognormaaljaotus"
 
 msgid "log mean: &mu; %s"
-msgstr ""
+msgstr "logaritmi keskmine: &mu; %s"
 
 msgid "log standard deviation: %s"
-msgstr ""
+msgstr "logaritmi standardhälve: %s"
 
 msgid "exp(&mu; + &sigma;<sup>2</sup>/2)"
-msgstr ""
+msgstr "exp(&mu; + &sigma;<sup>2</sup>/2)"
 
 msgid "[exp(&sigma;<sup>2</sup>) - 1] exp(2&mu; + &sigma;<sup>2</sup>)"
-msgstr ""
+msgstr "[exp(&sigma;<sup>2</sup>) - 1] exp(2&mu; + &sigma;<sup>2</sup>)"
 
 msgid "mixture of two normal distributions"
-msgstr ""
+msgstr "kahe normaaljaotuse segu"
 
 msgid "probability of first component: %s"
-msgstr ""
+msgstr "esimese komponendi tõenäosus: %s"
 
 msgid "mean 1: %s"
-msgstr ""
+msgstr "keskmine 1: %s"
 
 msgid "std. deviation 1: %s"
-msgstr ""
+msgstr "standardhälve 1: %s"
 
 msgid "mean 2: %s"
-msgstr ""
+msgstr "keskmine 2: %s"
 
 msgid "std. deviation 2: %s"
-msgstr ""
+msgstr "standardhälve 2: %s"
 
 msgid "mixture of a normal and a uniform distribution"
-msgstr ""
+msgstr "normaaljaotuse ja ühtlase jaotuse segu"
 
 msgid "probability of normal component: %s"
-msgstr ""
+msgstr "normaalkomponendi tõenäosus: %s"
 
 msgid "mean of normal distribution: %s"
-msgstr ""
+msgstr "normaaljaotuse keskmine: %s"
 
 msgid "std. deviation of normal distribution: %s"
-msgstr ""
+msgstr "normaaljaotuse standardhälve: %s"
 
 msgid "minimum of uniform distribution: %s"
-msgstr ""
+msgstr "ühtlase jaotuse miinimum: %s"
 
 msgid "maximum of uniform distribution: %s"
-msgstr ""
+msgstr "ühtlase jaotuse maksimum: %s"
 
 msgid ""
 "Parameter a was fixed at value %1$s, parameter b was fixed at value %2$s."
 msgstr ""
+"Parameeter a fikseeriti väärtusele %1$s, parameeter b fikseeriti väärtusele "
+"%2$s."
 
 msgid "negative binomial distribution"
-msgstr ""
+msgstr "negatiivne binoomjaotus"
 
 msgid "number of successes: %s"
-msgstr ""
+msgstr "õnnestumiste arv: %s"
 
 msgid "dispersion: %s"
-msgstr ""
+msgstr "hajuvus: %s"
 
 msgid "zero-inflated negative binomial distribution"
-msgstr ""
+msgstr "nullidega üleküllastatud negatiivne binoomjaotus"
 
 msgid "probability of zero process: %s"
-msgstr ""
+msgstr "nullprotsessi tõenäosus: %s"
 
 msgid "generalized normal distribution"
-msgstr ""
+msgstr "üldistatud normaaljaotus"
 
 msgid "skew normal distribution"
-msgstr ""
+msgstr "asümmeetriline normaaljaotus"
 
 msgid "Pareto distribution"
-msgstr ""
+msgstr "Pareto jaotus"
 
 msgid "Poisson distribution"
-msgstr ""
+msgstr "Poissoni jaotus"
 
 msgid "zero-inflated Poisson distribution"
-msgstr ""
+msgstr "nullidega üleküllastatud Poissoni jaotus"
 
 msgid "noncentral t-distribution"
-msgstr ""
+msgstr "mittetsentraalne t-jaotus"
 
 msgid "degrees of freedom: %s"
-msgstr ""
+msgstr "vabadusastmed: %s"
 
 msgid "does not exist unless df > 1"
-msgstr ""
+msgstr "ei eksisteeri, kui df ≤ 1"
 
 msgid "does not exist unless df > 2"
-msgstr ""
+msgstr "ei eksisteeri, kui df ≤ 2"
 
 msgid "see Azzalini & Capitanio (2003)"
-msgstr ""
+msgstr "vt Azzalini ja Capitanio (2003)"
 
 msgid "skewed generalized t-distribution"
-msgstr ""
+msgstr "asümmeetriline üldistatud t-jaotus"
 
 msgid "skewness: %s"
-msgstr ""
+msgstr "asümmeetriakordaja: %s"
 
 msgid "kurtosis: %s"
-msgstr ""
+msgstr "järsakuskordaja: %s"
 
 msgid "scaled, shifted Student's t-distribution"
-msgstr ""
+msgstr "skaleeritud ja nihutatud Studenti t-jaotus"
 
 msgid "triangular distribution"
-msgstr ""
+msgstr "kolmnurkjaotus"
 
 msgid "minimum: %s"
-msgstr ""
+msgstr "miinimum: %s"
 
 msgid "maximum: %s"
-msgstr ""
+msgstr "maksimum: %s"
 
 msgid "mode: %s"
-msgstr ""
+msgstr "mood: %s"
 
 msgid "uniform distribution"
-msgstr ""
+msgstr "ühtlane jaotus"
 
 msgid "Wald distribution"
-msgstr ""
+msgstr "Waldi jaotus"
 
 msgid "drift rate: %s"
-msgstr ""
+msgstr "triivi kiirus: %s"
 
 msgid "threshold: %s"
-msgstr ""
+msgstr "lävend: %s"
 
 msgid "noise: %s"
-msgstr ""
+msgstr "müra: %s"
 
 msgid "Parameter %s was fixed to 1."
-msgstr ""
+msgstr "Parameeter %s fikseeriti väärtusele 1."
 
 msgid "Weibull distribution"
-msgstr ""
+msgstr "Weibulli jaotus"
