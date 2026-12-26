@@ -1,7 +1,8 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2025-10-01 11:02+0000\n"
-"Last-Translator: Jose Ramon Rueda <joseramon.rueda@ehu.eus>\n"
+"PO-Revision-Date: 2026-12-22 21:57+0000\n"
+"Last-Translator: Jose Ramon Rueda <joserra@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Basque <https://hosted.weblate.org/projects/jasp/"
 "jaspdistributions-qml/eu/>\n"
 "Language: eu\n"
@@ -9,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.14-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "X-Qt-Contexts: true\n"
 
 msgctxt "Description|"
@@ -100,10 +101,9 @@ msgctxt "LDAssessFit|"
 msgid "Q-Q plot"
 msgstr "Q-Q grafikoa"
 
-#, fuzzy
 msgctxt "LDAssessFit|"
 msgid "Empirical vs. theoretical cdf"
-msgstr "Funtzio enpirikoa vs. teorikoa"
+msgstr "Cdf enpirikoa vs. teorikoa"
 
 msgctxt "LDAssessFit|"
 msgid "P-P plot"
@@ -141,10 +141,9 @@ msgctxt "LDEstimateParameters|"
 msgid "[requires a loaded data set]"
 msgstr "[datu multzo kargatu bat behar du]"
 
-#, fuzzy
 msgctxt "LDEstimateParameters|"
 msgid "Maximum likelihood"
-msgstr "Gehienezko probabilitatea"
+msgstr "Gehienezko egiantzekotasuna"
 
 msgctxt "LDEstimateParameters|"
 msgid "Estimates"
@@ -222,7 +221,7 @@ msgstr "Histograma honekin"
 
 msgctxt "LDGenerateDisplayData|"
 msgid "bins"
-msgstr "???"
+msgstr "tarteak"
 
 msgctxt "LDGenerateDisplayData|"
 msgid "Empirical cumulative distribution"
@@ -232,10 +231,9 @@ msgctxt "LDOptions|"
 msgid "Options"
 msgstr "Aukerak"
 
-#, fuzzy
 msgctxt "LDOptions|"
 msgid "Range of x from"
-msgstr "x-ren heina -tik"
+msgstr "x-en heina -tik"
 
 msgctxt "LDOptions|"
 msgid "to"
@@ -295,7 +293,6 @@ msgctxt "LDbernoulli|"
 msgid "Explanatory text"
 msgstr "Azalpen-testua"
 
-#, fuzzy
 msgctxt "LDbernoulli|"
 msgid "Parameters, support, and moments"
 msgstr "Parametroak, euskarria eta momentuak"
@@ -360,7 +357,6 @@ msgctxt "LDbeta|"
 msgid "Explanatory text"
 msgstr "Azalpen-testua"
 
-#, fuzzy
 msgctxt "LDbeta|"
 msgid "Parameters, support, and moments"
 msgstr "Parametroak, euskarria eta momentuak"
@@ -417,7 +413,6 @@ msgctxt "LDbinomial|"
 msgid "Explanatory text"
 msgstr "Azalpen-testua"
 
-#, fuzzy
 msgctxt "LDbinomial|"
 msgid "Parameters, support, and moments"
 msgstr "Parametroak, euskarria eta momentuak"
@@ -438,10 +433,9 @@ msgctxt "LDbinomial|"
 msgid "Options"
 msgstr "Aukerak"
 
-#, fuzzy
 msgctxt "LDbinomial|"
 msgid "Range of x from"
-msgstr "x-ren heina -tik"
+msgstr "x-en heina -tik"
 
 msgctxt "LDbinomial|"
 msgid "to"
@@ -731,10 +725,9 @@ msgctxt "LDgammaInverse|"
 msgid "Q-Q plot"
 msgstr "Q-Q grafikoa"
 
-#, fuzzy
 msgctxt "LDgammaInverse|"
 msgid "Empirical vs. theoretical cdf"
-msgstr "Funtzio enpirikoa vs. cdf teorikoa"
+msgstr "Cdf enpirikoa vs. teorikoa"
 
 msgctxt "LDgammaInverse|"
 msgid "P-P plot"
@@ -1064,10 +1057,9 @@ msgctxt "LDpoisson|"
 msgid "≤ X ≤"
 msgstr "≤ X ≤"
 
-#, fuzzy
 msgctxt "Description|"
 msgid "Skew normal"
-msgstr "Normala alboratua?"
+msgstr "Normal asimetrikoa"
 
 msgctxt "Description|"
 msgid "Generalized normal (version 1)"
@@ -1077,7 +1069,6 @@ msgctxt "Description|"
 msgid "Cauchy"
 msgstr "Cauchy"
 
-#, fuzzy
 msgctxt "Description|"
 msgid "Scaled, shifted Student's t"
 msgstr "Eskalatutako eta desplazatutako Student-en t"
@@ -1090,10 +1081,9 @@ msgctxt "Description|"
 msgid "Skew t"
 msgstr "Okertu??? t"
 
-#, fuzzy
 msgctxt "Description|"
 msgid "Skewed generalized t"
-msgstr "t orokortu okertua?"
+msgstr "t orokortu asimetrikoa"
 
 msgctxt "Description|"
 msgid "Uniform"
@@ -1147,12 +1137,10 @@ msgctxt "Description|"
 msgid "Weibull"
 msgstr "Weibull"
 
-#, fuzzy
 msgctxt "Description|"
 msgid "Mixture of normal and normal"
 msgstr "Normalaren eta normalaren nahasketa"
 
-#, fuzzy
 msgctxt "Description|"
 msgid "Mixture of normal and uniform"
 msgstr "Normalaren eta uniformearen nahasketa"
@@ -1161,12 +1149,10 @@ msgctxt "Description|"
 msgid "Beta-binomial"
 msgstr "Beta-binomiala"
 
-#, fuzzy
 msgctxt "Description|"
 msgid "Zero-inflated Poisson"
 msgstr "Zero-puztutako Poisson"
 
-#, fuzzy
 msgctxt "Description|"
 msgid "Zero-inflated negative binomial"
 msgstr "Zero-putzatutako binomial negatiboa"
@@ -1283,7 +1269,6 @@ msgctxt "LDbetaBinomial|"
 msgid "Explanatory text"
 msgstr "Azalpen-testua"
 
-#, fuzzy
 msgctxt "LDbetaBinomial|"
 msgid "Parameters, support, and moments"
 msgstr "Parametroak, euskarria eta momentuak"
@@ -1428,7 +1413,6 @@ msgctxt "LDbetaStretched|"
 msgid "Explanatory text"
 msgstr "Azalpen-testua"
 
-#, fuzzy
 msgctxt "LDbetaStretched|"
 msgid "Parameters, support, and moments"
 msgstr "Parametroak, euskarria eta momentuak"
@@ -1437,7 +1421,6 @@ msgctxt "LDbetaStretched|"
 msgid "Formulas"
 msgstr "Formulak"
 
-#, fuzzy
 msgctxt "LDbetaStretched|"
 msgid "Probability density function"
 msgstr "Probabilitate-dentsitate funtzioa"
@@ -1598,10 +1581,9 @@ msgctxt "LDgeometric|"
 msgid "Options"
 msgstr "Aukerak"
 
-#, fuzzy
 msgctxt "LDgeometric|"
 msgid "Range of x from"
-msgstr "x-ren heina hemendik aurrera"
+msgstr "x-en heina hemendik aurrera"
 
 msgctxt "LDgeometric|"
 msgid "to"
@@ -1735,7 +1717,6 @@ msgctxt "LDhypergeometric|"
 msgid "K"
 msgstr "K"
 
-#, fuzzy
 msgctxt "LDhypergeometric|"
 msgid "Number of draws from the population:"
 msgstr "Biztanleriaren ateratze kopurua:"
@@ -1856,7 +1837,6 @@ msgctxt "LDlogLogistic|"
 msgid "Parameters"
 msgstr "Parametroak"
 
-#, fuzzy
 msgctxt "LDlogLogistic|"
 msgid "Log location:"
 msgstr "Erregistroaren kokapena:"
@@ -1973,7 +1953,6 @@ msgctxt "LDmixtureNormalNormal|"
 msgid "Quantile function"
 msgstr "Kuantil funtzioa"
 
-#, fuzzy
 msgctxt "LDmixtureNormalUniform|"
 msgid "Show Distribution"
 msgstr "Erakutsi Banaketa"
@@ -2010,16 +1989,14 @@ msgctxt "LDmixtureNormalUniform|"
 msgid "Fixed parameters"
 msgstr "Parametro finkoak"
 
-#, fuzzy
 msgctxt "LDmixtureNormalUniform|"
 msgid "Minimum of uniform:"
-msgstr "Gutxieneko uniformea:"
+msgstr "Uniformearen gutxienekoa:"
 
 msgctxt "LDmixtureNormalUniform|"
 msgid "a"
 msgstr "a"
 
-#, fuzzy
 msgctxt "LDmixtureNormalUniform|"
 msgid "Maximum of uniform:"
 msgstr "Uniformearen gehienezko kopurua:"
@@ -2620,7 +2597,6 @@ msgctxt "LDtSkewedGeneralized|"
 msgid "Quantile function"
 msgstr "Kuantil funtzioa"
 
-#, fuzzy
 msgctxt "LDtStudent|"
 msgid "Show Distribution"
 msgstr "Erakutsi Banaketa"
@@ -2749,16 +2725,14 @@ msgctxt "LDwald|"
 msgid "Threshold:"
 msgstr "Atalasea:"
 
-#, fuzzy
 msgctxt "LDwald|"
 msgid "Drift rate:"
-msgstr "Desbideratze-tasa:"
+msgstr "Deriba-tasa:"
 
 msgctxt "LDwald|"
 msgid "Shape:"
 msgstr "Forma:"
 
-#, fuzzy
 msgctxt "LDwald|"
 msgid "Noise:"
 msgstr "Zarata:"
@@ -2961,7 +2935,6 @@ msgstr ""
 "Hautatutako aldagaiaren lagin-momentu gordin eta zentralen taula bat "
 "bistaratzen du. Lehenespenez, lehen 2 momentuak hartzen ditu."
 
-#, fuzzy
 msgctxt "LDGenerateDisplayData|"
 msgid "Histogram with ... bins"
 msgstr "Histograma ... kutxatilekin"
