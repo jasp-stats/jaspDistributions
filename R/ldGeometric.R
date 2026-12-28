@@ -75,15 +75,13 @@ LDgeometricInternal <- function(jaspResults, dataset, options, state=NULL){
 .ldGeometricParsSupportMoments <- function(jaspResults, options){
   if(options$parsSupportMoments && is.null(jaspResults[['parsSupportMoments']])){
     pars <- list()
-    pars[[1]] <- gettextf("population size: %s", "N \u2208 {0, 1, 2, ...}")
-    pars[[2]] <- gettextf("number of success states in the population: %s", "K \u2208 {0, 1, 2, ..., N}")
-    pars[[3]] <- gettextf("number of draws from the population: %s", "n \u2208 {0, 1, 2, ..., N}")
+    pars[[1]] <- gettextf("probability of success: %s", "p \u2208 \u211D: 0 < p \u2264 1")
 
-    support <- "number of successes drawn from the population: x \u2208 {0, 1, 2, ..., n}"
+    support <- "x \u2208 {0, 1, 2, ...}"
 
     moments <- list()
-    moments$expectation <- "n &times; K/N"
-    moments$variance <- "n &times; K/N &times; (N-K)/N &times; (N-n)/(N-1)"
+    moments$expectation <- "(1-p)/p"
+    moments$variance <- "(1-p)/p<sup>2</sup>"
 
     jaspResults[['parsSupportMoments']] <- .ldParsSupportMoments(pars, support, moments)
   }
