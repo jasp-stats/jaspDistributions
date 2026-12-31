@@ -61,7 +61,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "noncentral t"
+		distributionName		: qsTr("Noncentral t distribution")
 		formula					: "df = " + df.value + ", ncp = " + ncp.value
 		enabled					: dataSetInfo.dataAvailable
 	}

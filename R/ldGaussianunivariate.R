@@ -189,7 +189,7 @@ exp[-(x-<span style='color:red'>&mu;</span>)&sup2; &frasl; 2<span style='color:b
   if(is.null(table)) return()
 
   if (options[["biasCorrected"]])
-    table$addFootnote(gettext("Unbiased with Bessel's correction."), colNames="estimate", rowNames="scale")
+    table$addFootnote(gettext("Bessel's correction applied to variance."), colNames="estimate", rowNames="scale")
 
   table$setData(results[["structured"]])
 

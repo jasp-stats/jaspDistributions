@@ -263,13 +263,14 @@
   x <- na.omit(x)
 
   moments <- numeric(length = max.moment)
-  moments[1] <- mean(x)
+  sampleMean <- mean(x)
+  moments[1] <- if (about.mean) 0 else sampleMean
 
   if(max.moment < 2)
     return(moments)
 
   if(about.mean)
-    x <- x-moments[1]
+    x <- x-sampleMean
 
 
   for(i in 2:max.moment){
@@ -647,7 +648,7 @@
   table$setData(res)
 
   if (!normality && (isTRUE(options[["cramerVonMisses"]]) || isTRUE(options[["andersonDarling"]]))) {
-    table$addFootnote(gettext("Using Brown (1980) approximation which tends to be innacurate for small sample sizes."),
+    table$addFootnote(gettext("Using Braun (1980) approximation which tends to be inaccurate for small sample sizes."),
                       rowNames = c("cramerVonMisses", "andersonDarling"))
     table$addCitation(.ldAllTextsList()$references$brown)
   }
@@ -1619,9 +1620,9 @@
 }
 
 #### Texts ----
-.ldParsSupportMoments <- function(pars, support, moments){
+.ldParsSupportMoments <- function(pars, support, moments, dependencies = NULL){
   formulas <- createJaspHtml(title = gettext("Parameters, Support, and Moments"))
-  formulas$dependOn(c("parsSupportMoments", "parametrization"))
+  formulas$dependOn(c("parsSupportMoments", "parametrization", dependencies))
   formulas$position <- 2
 
   if(all(!is.na(moments))){
@@ -1662,8 +1663,7 @@
   if(is.function(introText)){
     intro[['text']] <- gettext(introText())
   } else if(is.character(introText)){
-    intro[['text']] <- gettextf(.ldAllTextsList(distributionName=introText)$explanations$intro,
-                                introText, introText, introText, introText, introText)
+    intro[['text']] <- .ldAllTextsList(distributionName=introText)$explanations$intro
   }
 
   jaspResults[['introText']] <- intro

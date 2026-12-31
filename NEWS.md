@@ -51,4 +51,9 @@
 * The main results table now defaults to displaying 95% Confidence Intervals for effect sizes.
 
 ## Fixed
+* The first central sample moment is now zero, including when only one moment is requested.
+* Inverse gamma output now uses inverse gamma moments and formulas, distinguishes parameters of the reciprocal variable, supports logarithmic quantile probabilities, and refreshes moment output when shape crosses a finite-moment boundary.
+* Log-logistic support is now positive in both validation and displayed support.
+* Localized hardcoded distribution names and parameter-group titles; the Laplace and Wald generators no longer show copied names of other distributions.
+* Corrected the Braun reference, described the scope of Bessel's correction, and avoided formatting an already formatted introduction a second time.
 * Remove deprecated dependencies from qml files ([Issue #14](https://github.com/jasp-stats/jaspModuleTemplate/issues/14)).

@@ -57,7 +57,7 @@ Form
 					negativeValues: false
 					defaultValue: 1
 				}
-				Text { text: [qsTr("Scale:"), qsTr("Rate:"), qsTr("Mean:")][parametrization.currentIndex]}
+				Text { text: [qsTr("Scale of 1/X:"), qsTr("Rate of 1/X:"), qsTr("Mean of 1/X:")][parametrization.currentIndex]}
 				DoubleField
 				{
 					name: "par2"
@@ -94,7 +94,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "InvGamma"
+		distributionName		: qsTr("Inverse gamma distribution")
 		formula					: ["k = ", "α = ", "k = "][parametrization.currentIndex] + shape.value + [",θ = ", ",β = ", ",μ = "][parametrization.currentIndex] + par2.value
 		enabled					: dataSetInfo.dataAvailable
 	}

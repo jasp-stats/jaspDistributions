@@ -93,7 +93,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Gamma"
+		distributionName		: qsTr("Gamma distribution")
 		formula					: shape.label + " = " + shape.value + ", " + par2.label + " = " + par2.value
 		enabled					: dataSetInfo.dataAvailable
 	}

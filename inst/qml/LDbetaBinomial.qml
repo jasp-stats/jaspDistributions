@@ -104,7 +104,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Beta binomial"
+		distributionName		: qsTr("Beta-binomial distribution")
 		formula					: "α = " + alpha.value + ", β = " + beta.value + ", n = " + size.value
 		histogramIsBarPlot		: true
 		allowOnlyScaleColumns	: true

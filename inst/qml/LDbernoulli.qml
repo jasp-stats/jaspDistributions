@@ -84,7 +84,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName			: "Bernoulli"
+		distributionName			: qsTr("Bernoulli distribution")
 		formula						: "p = " + prob.value
 		showStatisticsMoment		: false
 		showCumulativeDistribution	: false

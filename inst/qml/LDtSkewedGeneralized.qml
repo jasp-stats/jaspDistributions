@@ -66,7 +66,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Skewed generalized t"
+		distributionName		: qsTr("Skewed generalized t distribution")
 		formula					: "μ = " + mu.value + ", σ = " + sigma.value + ", λ = " + lambda.value + ", p = " + p.value + ", q = " + q.value
 		enabled					: dataSetInfo.dataAvailable
 	}

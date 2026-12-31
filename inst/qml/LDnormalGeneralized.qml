@@ -73,7 +73,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Generalized Normal"
+		distributionName		: qsTr("Generalized normal distribution")
 		formula					: "μ = " + mu.value + ", α = " + alpha.value + ", β = " + beta.value
 		enabled					: dataSetInfo.dataAvailable
 	}

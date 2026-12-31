@@ -31,7 +31,7 @@ Form
 		Group
 		{
 			Layout.columnSpan: 2
-			title: "Parameters"
+			title: qsTr("Parameters")
 			Group
 			{
 				columns: 2
@@ -68,8 +68,8 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "χ²"
-		distributionSimpleName	: "chisq"
+		distributionName		: qsTr("Chi-squared distribution")
+		distributionSimpleName	: qsTr("Chi-squared distribution")
 		formula					: "k = " + df.value + ", λ = " + ncp.value
 		enabled					: dataSetInfo.dataAvailable
 	}

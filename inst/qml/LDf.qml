@@ -31,7 +31,7 @@ Form
 		Group
 		{
 			Layout.columnSpan: 2
-			title: "Parameters"
+			title: qsTr("Parameters")
 			Group
 			{
 				columns: 2
@@ -69,7 +69,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "f"
+		distributionName		: qsTr("F distribution")
 		formula					: "df 1 = " + df1.value + ", df 2 = " + df2.value + ", ncp = " + ncp.value
 		enabled					: dataSetInfo.dataAvailable
 	}

@@ -30,7 +30,7 @@ Form
 		title: qsTr("Show Distribution")
 		Group
 		{
-			title: "Parameters"
+			title: qsTr("Parameters")
 			Layout.columnSpan: 2
 			columns: 2
 			Text { text: qsTr("Shape:") }
@@ -68,7 +68,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Fréchet"
+		distributionName		: qsTr("Fr\u00e9chet distribution")
 		formula					: shape.label + " = " + shape.value + ", " + location.label + " = " + location.value + ", " + scale.label + " = " + scale.value
 		enabled					: dataSetInfo.dataAvailable
 	}

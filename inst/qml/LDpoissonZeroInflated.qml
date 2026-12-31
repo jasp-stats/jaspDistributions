@@ -97,7 +97,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Zero-inflated Poisson"
+		distributionName		: qsTr("Zero-inflated Poisson distribution")
 		formula					: "π = " + prob.value + ", λ = " + lambda.value
 		histogramIsBarPlot		: true
 		allowOnlyScaleColumns	: true

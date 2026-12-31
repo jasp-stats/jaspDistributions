@@ -30,7 +30,7 @@ Form
 		title: qsTr("Show Distribution")
 		Group
 		{
-			title: "Parameters"
+			title: qsTr("Parameters")
 			Layout.columnSpan: 2
 			columns: 4
 
@@ -67,7 +67,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Mixture Normal and Normal"
+		distributionName		: qsTr("Mixture of two normal distributions")
 		formula					: pi.label + " = " + pi.value + ", " + mu1.label + " = " + mu1.value + ", " + sigma1.label + " = " + sigma1.value + ", " + mu2.label + " = " + mu2.value + ", " + sigma2.label + " = " + sigma2.value
 		enabled					: dataSetInfo.dataAvailable
 	}

@@ -70,7 +70,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Mixture Normal and Uniform"
+		distributionName		: qsTr("Mixture of a normal and a uniform distribution")
 		formula					: pi.label + " = " + pi.value + ", " + mu.label + " = " + mu.value + ", " + sigma.label + " = " + sigma.value + ", " + lowerBoundPar.label + " = " + lowerBoundPar.value + ", " + upperBoundPar.label + " = " + upperBoundPar.value
 		enabled					: dataSetInfo.dataAvailable
 	}

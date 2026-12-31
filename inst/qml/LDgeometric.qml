@@ -96,7 +96,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Geometric"
+		distributionName		: qsTr("Geometric distribution")
 		formula					: "p = " + prob.value
 		histogramIsBarPlot		: true
 		allowOnlyScaleColumns	: true
