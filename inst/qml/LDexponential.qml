@@ -76,7 +76,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Exponential"
+		distributionName		: qsTr("Exponential distribution")
 		formula					: ["λ = ", "β = "][parametrization.currentIndex] + par.value
 		enabled					: dataSetInfo.dataAvailable
 	}

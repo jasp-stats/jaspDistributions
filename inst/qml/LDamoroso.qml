@@ -30,7 +30,7 @@ Form
 		title: qsTr("Show Distribution")
 		Group
 		{
-			title: "Parameters"
+			title: qsTr("Parameters")
 			Layout.columnSpan: 2
 			columns: 4
 			Text { text: qsTr("Location:") }
@@ -60,7 +60,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Amoroso"
+		distributionName		: qsTr("Amoroso distribution")
 		formula					: a.label + " = " + a.value + ", " + theta.label + " = " + theta.value + ", " + alpha.label + " = " + alpha.value + ", " + beta.label + " = " + beta.value
 		enabled					: dataSetInfo.dataAvailable
 	}

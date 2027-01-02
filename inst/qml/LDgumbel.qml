@@ -30,7 +30,7 @@ Form
 		title: qsTr("Show Distribution")
 		Group
 		{
-			title: "Parameters"
+			title: qsTr("Parameters")
 			Layout.columnSpan: 2
 			columns: 2
 			Text { text: qsTr("Location:") }
@@ -56,7 +56,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Gumbel"
+		distributionName		: qsTr("Gumbel distribution")
 		formula					: mu.label + " = " + mu.value + ", " + beta.label + " = " + beta.value
 		enabled					: dataSetInfo.dataAvailable
 	}

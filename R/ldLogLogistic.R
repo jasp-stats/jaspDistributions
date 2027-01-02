@@ -67,7 +67,7 @@ LDlogLogisticInternal <- function(jaspResults, dataset, options, state=NULL) {
 
   options <- .ldOptionsDeterminePlotLimits(options)
 
-  options$support <- list(min = -Inf, max = Inf)
+  options$support <- list(min = 0, max = Inf)
   options$lowerBound <- c(0, 0)
   options$upperBound <- c(Inf, Inf)
 
@@ -89,7 +89,7 @@ LDlogLogisticInternal <- function(jaspResults, dataset, options, state=NULL) {
       pars[[2]] <- gettextf("shape: %s", "&beta; \u2208 \u211D<sup>+</sup>")
     }
 
-    support <- "x \u2208 \u211D"
+    support <- "x \u2208 \u211D<sup>+</sup>"
 
     moments <- list()
     moments$expectation <- gettextf("see Wikipedia: %s", "https://en.wikipedia.org/wiki/Log-logistic_distribution#Moments")

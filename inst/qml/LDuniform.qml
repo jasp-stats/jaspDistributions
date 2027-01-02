@@ -63,7 +63,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName	: "Uniform"
+		distributionName	: qsTr("Uniform distribution")
 		formula				: "a = " + lowerBound.value + ", b = " + upperBound.value
 		enabled				: dataSetInfo.dataAvailable
 	}

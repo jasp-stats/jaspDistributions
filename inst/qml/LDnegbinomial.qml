@@ -122,7 +122,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "NBinomial"
+		distributionName		: qsTr("Negative binomial distribution")
 		formula					: ["k = ", "φ = "][parametrization.currentIndex] + size.value + [",p = ", ",μ = "][parametrization.currentIndex] + par.value
 		histogramIsBarPlot		: true
 		allowOnlyScaleColumns	: true

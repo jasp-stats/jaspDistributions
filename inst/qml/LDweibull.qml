@@ -80,7 +80,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Weibull"
+		distributionName		: qsTr("Weibull distribution")
 		formula					: shape.label + " = " + shape.value + ", " + scale.label + " = " + scale.value
 		enabled					: dataSetInfo.dataAvailable
 	}

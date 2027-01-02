@@ -74,7 +74,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Skew Normal"
+		distributionName		: qsTr("Skew normal distribution")
 		formula					: "ξ = " + xi.value + ", ω = " + omega.value +  ", α = " + alpha.value
 		enabled					: dataSetInfo.dataAvailable
 	}

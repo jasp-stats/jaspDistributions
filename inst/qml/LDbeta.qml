@@ -66,7 +66,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName	: "Beta"
+		distributionName	: qsTr("Beta distribution")
 		formula				: "α = " + alpha.value + ", β = " + beta.value
 		enabled				: dataSetInfo.dataAvailable
 	}

@@ -29,7 +29,7 @@ Form
 		title: qsTr("Show Distribution")
 		Group
 		{
-			title: "Parameters"
+			title: qsTr("Parameters")
 			Layout.columnSpan: 2
 			columns: 2
 			Text { text: qsTr("Minimum:") }
@@ -59,7 +59,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Triangular"
+		distributionName		: qsTr("Triangular distribution")
 		formula					: a.label + " = " + a.value + ", " + b.label + " = " + b.value + ", " + c.label + " = " + c.value
 		enabled					: dataSetInfo.dataAvailable
 	}

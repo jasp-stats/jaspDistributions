@@ -111,7 +111,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Hypergeometric"
+		distributionName		: qsTr("Hypergeometric distribution")
 		formula					: "N = " + size.value + ", K = " + success.value + ", n = " + draws.value
 		histogramIsBarPlot		: true
 		allowOnlyScaleColumns	: true

@@ -117,7 +117,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Binomial"
+		distributionName		: qsTr("Binomial distribution")
 		formula					: "p = " + prob.value + ", n = " + size.value
 		histogramIsBarPlot		: true
 		allowOnlyScaleColumns	: true

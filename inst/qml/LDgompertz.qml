@@ -43,7 +43,7 @@ Form
 					negativeValues: false
 					defaultValue: 1
 				}
-				Text { text: qsTr("Scale:") }
+				Text { text: qsTr("Inverse scale:") }
 				DoubleField
 				{
 					name: "scale"
@@ -79,7 +79,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Gompertz"
+		distributionName		: qsTr("Gompertz distribution")
 		formula					: shape.label + " = " + shape.value + ", " + scale.label + " = " + scale.value
 		enabled					: dataSetInfo.dataAvailable
 	}

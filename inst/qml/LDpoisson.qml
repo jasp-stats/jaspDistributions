@@ -95,7 +95,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Poisson"
+		distributionName		: qsTr("Poisson distribution")
 		formula					: "λ = " + lambda.value
 		histogramIsBarPlot		: true
 		allowOnlyScaleColumns	: true

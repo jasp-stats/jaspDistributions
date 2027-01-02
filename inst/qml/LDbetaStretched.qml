@@ -70,7 +70,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName	: "Stretched Beta"
+		distributionName	: qsTr("Stretched beta distribution")
 		formula				: "α = " + alpha.value + ", β = " + beta.value + ", a = " + lowerBound.value + ", b = " + upperBound.value
 		enabled				: dataSetInfo.dataAvailable
 	}

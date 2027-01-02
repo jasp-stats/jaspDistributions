@@ -123,7 +123,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Zero-inflated NBinomial"
+		distributionName		: qsTr("Zero-inflated negative binomial distribution")
 		formula					: "π = " + pi.value + [", k = ", ", φ = "][parametrization.currentIndex] + size.value + [", p = ", ", μ = "][parametrization.currentIndex] + par.value
 		histogramIsBarPlot		: true
 		allowOnlyScaleColumns	: true

@@ -76,7 +76,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Skew t"
+		distributionName		: qsTr("Skew t distribution")
 		formula					: "ξ = " + xi.value + ", ω = " + omega.value +  ", α = " + alpha.value + ", df = " + df.value
 		enabled					: dataSetInfo.dataAvailable
 	}

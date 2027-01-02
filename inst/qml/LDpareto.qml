@@ -80,7 +80,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Pareto"
+		distributionName		: qsTr("Pareto distribution")
 		formula					: shape.label + " = " + shape.value + ", " + scale.label + " = " + scale.value
 		enabled					: dataSetInfo.dataAvailable
 	}

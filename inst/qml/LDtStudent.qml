@@ -64,7 +64,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Student's t"
+		distributionName		: qsTr("Student's t distribution")
 		formula					: df.label + " = " + df.value + ", " + location.label + " = " + location.value + ", " + scale.label + " = " + scale.value
 		enabled					: dataSetInfo.dataAvailable
 	}

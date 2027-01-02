@@ -89,84 +89,67 @@ LDgammaInverseInternal <- function(jaspResults, dataset, options, state=NULL){
                         mean  = gettextf("shape: %s", "k \u2208 \u211D<sup>+</sup>"),
                                 gettextf("shape: %s", "&alpha; \u2208 \u211D<sup>+</sup>"))
     pars[[2]] <- switch(options[['parametrization']],
-                        scale = gettextf("scale: %s", "&theta; \u2208 \u211D<sup>+</sup>"),
-                        mean  = gettextf("mean: %s",  "&mu; \u2208 \u211D<sup>+</sup>"),
-                                gettextf("rate: %s",  "&beta; \u2208 \u211D<sup>+</sup>"))
+                        scale = gettextf("scale of reciprocal variable: %s", "&theta; \u2208 \u211D<sup>+</sup>"),
+                        mean  = gettextf("mean of reciprocal variable: %s",  "&mu; \u2208 \u211D<sup>+</sup>"),
+                                gettextf("rate of reciprocal variable: %s",  "&beta; \u2208 \u211D<sup>+</sup>"))
 
     support <- "x \u2208 \u211D<sup>+</sup>"
 
-    moments <- list()
-    moments$expectation <- switch(options[['parametrization']],
-                                  scale = "k&theta;",
-                                  mean  = "&mu;",
-                                          "&alpha;&beta;<sup>-1</sup>")
-    moments$variance <- switch(options[['parametrization']],
-                               scale = "k&theta;<sup>2</sup>",
-                               mean  = "&mu;<sup>2</sup>k<sup>-1</sup>",
-                                       "&alpha;&beta;<sup>-2</sup>")
+    moments <- .ldGammaInverseMoments(options)
 
-    jaspResults[['parsSupportMoments']] <- .ldParsSupportMoments(pars, support, moments)
+    jaspResults[['parsSupportMoments']] <- .ldParsSupportMoments(pars, support, moments, dependencies = "shape")
   }
 }
 
-.ldFormulaGammaInversePDF <- function(options){
-  if(options[['parametrization']] == "scale"){
-    text <- "<MATH>
-    f(x; <span style='color:red'>&alpha;</span>, <span style='color:blue'>&beta;</span>) =
-(2&pi;<span style='color:blue'>&sigma;&sup2;</span>)<sup>-&frac12;</sup>
-exp[-(x-<span style='color:red'>&mu;</span>)&sup2; &frasl; 2<span style='color:blue'>&sigma;&sup2;</span>]
-    </MATH>"
-  } else if(options[['parametrization']] == "mean"){
-    text <- "<MATH>
-    f(x; <span style='color:red'>k</span>, <span style='color:blue'>&mu;</span>) =
-    (2&pi;<span style='color:blue'>&sigma;</span>&sup2;)<sup>-&frac12;</sup>
-    exp[-(x-<span style='color:red'>&mu;</span>)&sup2; &frasl; 2<span style='color:blue'>&sigma;</span>&sup2;]
-    </MATH>"
+# Parameters in this form describe Y = 1/X ~ Gamma(shape, rate).
+.ldGammaInverseMoments <- function(options) {
+  expectation <- if (options[["shape"]] <= 1) {
+    "&infin;"
   } else {
-    text <- "<MATH>
-    f(x; <span style='color:red'>k</span>, <span style='color:blue'>&theta;</span>) =
-    (<span style='color:blue'>&tau;&sup2;</span> &frasl; 2&pi;)<sup>&frac12;</sup>
-    exp[-(x-<span style='color:red'>&mu;</span>)&sup2; <span style='color:blue'>&tau;&sup2;</span> &frasl; 2]
-    </MATH>"
+    switch(options[["parametrization"]],
+           scale = "1 / [(k-1) &middot; &theta;]",
+           mean  = "k / [(k-1) &middot; &mu;]",
+                   "&beta; / (&alpha;-1)")
   }
-
-  return(gsub(pattern = "\n", replacement = " ", x = text))
+  variance <- if (options[["shape"]] <= 1) {
+    gettext("undefined")
+  } else if (options[["shape"]] <= 2) {
+    "&infin;"
+  } else {
+    switch(options[["parametrization"]],
+           scale = "1 / [(k-1)<sup>2</sup> &middot; (k-2) &middot; &theta;<sup>2</sup>]",
+           mean  = "k<sup>2</sup> / [(k-1)<sup>2</sup> &middot; (k-2) &middot; &mu;<sup>2</sup>]",
+                   "&beta;<sup>2</sup> / [(&alpha;-1)<sup>2</sup> &middot; (&alpha;-2)]")
+  }
+  return(list(expectation = expectation, variance = variance))
 }
 
-.ldFormulaGammaInverseCDF <- function(options){
-  if(options$parametrization == "scale"){
-    text <- "<MATH>
-    F(x; <span style='color:red'>&mu;</span>, <span style='color:blue'>&sigma;&sup2;</span>)
-    </MATH>"
-  } else if(options$parametrization == "mean"){
-    text <- "<MATH>
-    F(x; <span style='color:red'>&mu;</span>, <span style='color:blue'>&sigma;</span>)
-    </MATH>"
-  } else {
-    text <- "<MATH>
-    F(x; <span style='color:red'>&mu;</span>, <span style='color:blue'>&tau;</span>)
-    </MATH>"
-  }
-
-  return(gsub(pattern = "\n", replacement = " ", x = text))
+.ldGammaInverseFormulaParameters <- function(options) {
+  shape <- if (options[["parametrization"]] == "rate") "&alpha;" else "k"
+  rate <- switch(options[["parametrization"]],
+                 scale = "1/&theta;",
+                 mean  = "k/&mu;",
+                         "&beta;")
+  return(list(shape = shape, rate = rate))
 }
 
-.ldFormulaGammaInverseQF <- function(options){
-  if(options$parametrization == "scale"){
-    text <- "<MATH>
-    Q(p; <span style='color:red'>&mu;</span>, <span style='color:blue'>&sigma;&sup2;</span>)
-    </MATH>"
-  } else if(options$parametrization == "mean"){
-    text <- "<MATH>
-    Q(p; <span style='color:red'>&mu;</span>, <span style='color:blue'>&sigma;</span>)
-    </MATH>"
-  } else {
-    text <- "<MATH>
-    Q(p; <span style='color:red'>&mu;</span>, <span style='color:blue'>&tau;</span>)
-    </MATH>"
-  }
+.ldFormulaGammaInversePDF <- function(options) {
+  parameters <- .ldGammaInverseFormulaParameters(options)
+  return(sprintf(paste0("<MATH>f(x) = (%1$s)<sup>%2$s</sup> / &Gamma;(%2$s) &times; ",
+                        "x<sup>-%2$s-1</sup> &times; exp[-(%1$s)/x], x &gt; 0</MATH>"),
+                 parameters[["rate"]], parameters[["shape"]]))
+}
 
-  return(gsub(pattern = "\n", replacement = " ", x = text))
+.ldFormulaGammaInverseCDF <- function(options) {
+  parameters <- .ldGammaInverseFormulaParameters(options)
+  return(sprintf("<MATH>F(x) = &Gamma;(%2$s, (%1$s)/x) / &Gamma;(%2$s), x &gt; 0</MATH>",
+                 parameters[["rate"]], parameters[["shape"]]))
+}
+
+.ldFormulaGammaInverseQF <- function(options) {
+  parameters <- .ldGammaInverseFormulaParameters(options)
+  return(sprintf("<MATH>Q(p) = 1 / Q<sub>&Gamma;</sub>(1-p; %2$s, %1$s)</MATH>",
+                 parameters[["rate"]], parameters[["shape"]]))
 }
 
 #### Table functions ----
@@ -215,7 +198,7 @@ pinvgamma <- function (q, shape, rate = 1, scale = 1/rate, lower.tail = TRUE, lo
 qinvgamma <- function (p, shape, rate = 1, scale = 1/rate, lower.tail = TRUE, log.p = FALSE) {
   if (missing(rate) && !missing(scale))
     rate <- 1/scale
-  1/qgamma(1 - p, shape, rate, lower.tail = lower.tail, log.p = log.p)
+  1/qgamma(p, shape, rate, lower.tail = !lower.tail, log.p = log.p)
 }
 
 rinvgamma <- function (n, shape, rate = 1, scale = 1/rate) {

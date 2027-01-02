@@ -30,7 +30,7 @@ Form
 		title: qsTr("Show Distribution")
 		Group
 		{
-			title: "Parameters"
+			title: qsTr("Parameters")
 			Layout.columnSpan: 2
 			columns: 2
 			Text { text: qsTr("Log Mean:") }
@@ -65,7 +65,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Log-normal"
+		distributionName		: qsTr("Log-normal distribution")
 		formula					: mu.label + " = " + mu.value + ", " + sigma.label + " = " + sigma.value
 		enabled					: dataSetInfo.dataAvailable
 	}

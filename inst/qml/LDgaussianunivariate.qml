@@ -100,7 +100,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Normal"
+		distributionName		: qsTr("Normal distribution")
 		formula					: mu.label + " = " + mu.value + ", " + varValue.label + " = " + varValue.value
 		enabled					: dataSetInfo.dataAvailable
 	}

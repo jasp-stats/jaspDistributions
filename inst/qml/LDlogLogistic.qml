@@ -92,7 +92,7 @@ Form
 
 	LD.LDGenerateDisplayData
 	{
-		distributionName		: "Log-logistic"
+		distributionName		: qsTr("Log-logistic distribution")
 		formula					: par1.label + " = " + par1.value + ", " + par2.label + " = " + par2.value
 		enabled					: dataSetInfo.dataAvailable
 	}
